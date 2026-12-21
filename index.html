@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Lěl v0.6.2 · Lěnn 변환기</title>
+<title>Lěl v0.6.3 · Lěnn 변환기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 왼쪽 입력·결과, 오른쪽 규칙 편집기. 좁은 화면에서는 위아래로 쌓임 */
@@ -71,13 +71,13 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 .trace li { font-size: 0.85rem; overflow-wrap: anywhere; }
 .trace code { font-family: var(--font-code); font-size: 0.82rem; color: var(--muted); }
 .trace .res { font-family: var(--font-lang); font-size: 1rem; }.word>button{float:none}.word-head{margin-top:12px;color:var(--muted);font-size:13px}.ko-sm{display:block;font:13px var(--font-ui);color:var(--muted)}.trace code{white-space:pre-wrap}.trace .res{display:inline;color:var(--accent)}.trace[hidden]{display:none}.word>button[aria-expanded=true]{background:var(--accent-soft)}#ko,#kr{font:16px var(--font-ui);color:var(--muted)}</style>
-<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.6.2 · 시험판</small>
+<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.6.3 · 시험판</small>
 <h1>Lěl le Lěnn</h1>에라뉴어 입력형을 통속어와 전례어의 표기와 발음으로 바꿉니다.</header><details class="guide"><summary>지원 기호와 입력법 · 에라뉴어 / 통속어 / 전례어</summary>
 <p>입력 모음 a e i o u y · 자음 p t k c s v r l · 비음형 m n ŋ ž z. 대문자도 읽습니다. IPA와 변환된 철자는 검색에 사용하세요.</p>
 <p><code>@</code> 오른쪽부터 비음형을 만들며 <code>=</code> 뒤 인칭 어미는 제외합니다. p t k c s → m n ŋ ž z. 절대 어두 ŋ은 탈락합니다. ž [d͡ʒ], z [ʒ].</p>
 <p><code>-</code> 굴절 접두사와 자동 축약 · <code>'</code> 축약된 접어 · <code>^</code> 따로 발음하는 무강세 접어 · <code>|</code> 붙여 쓰는 파생 접두사</p>
 <p><code>~</code> 또는 <code>+</code> 변화 전 합성 · <code>·</code> 또는 <code>*</code> 변화 후 합성 · <code>/</code> 운율 경계 · 줄 첫머리 <code>;</code> 주석</p>
-<p><code>$</code> 조어의 에냥어 경로 · <code>$%</code> 포브르어 경로 · <code>_</code> 조어 음절 경계 · <code>%</code> 포브르어 · <code>&amp;</code> 학술 차용어. 차용어는 지원하는 음소에 한해 섬의 규칙을 적용합니다. <code>#</code> 음운변화를 건너뛸 IPA 직접 입력</p>
+<p><code>#</code> 음운변화를 건너뛸 IPA 직접 입력</p>
 <p>통속어 ǎ ě ǔ ǒ = ja jɛ ju jʌ · o = ʌ · e = ɛ · ua = wa · oo = ɔː · au = oː · c = t͡s. 전례어 ou = u · u = y · ts = t͡s · dj = d͡ʒ · j = ʒ · ch = ʃ.</p>
 <p>IPA에서 ː는 길이, ◌̃는 비음화, ◌̯는 비음절성, ə는 약화 모음입니다. 단어장과 후보 검색은 입력형·뜻·표기·IPA의 일부를 그대로 찾습니다.</p></details>
 <nav id="tabs"><button data-tab="common">변환기</button><button data-tab="book">단어장</button><button data-tab="gen">단어 생성</button></nav><div id="notice" role="status"></div>
@@ -114,172 +114,6 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 <a href="https://github.com/L-up-le-Lenn/L-l">GitHub</a>　<a href="https://github.com/Lie-l-Eclea/lie/blob/main/Language/Island.md">설정집</a></article><article><h2>전례어 · 계승어 독송형</h2><p>공통 자음 동화 뒤 어두의 유음 이동과 어말 약모음 축약을 적용합니다. ou는 /u/, u는 /y/입니다.</p><details><summary>전례어의 음절 구조</summary><p>초성군 pr pl tr kr kl vr, 종성군 kr pl rn rl rs st sk str mpl을 허용합니다. 모음 사이에서는 허용된 두 자음을 다음 음절로 보내고 나머지 두 자음은 나눕니다. 말끝에서 허용되지 않는 자음군이 생기면 약모음을 보존합니다.</p><p>모음 연속은 분리하고 어근 끝에서 둘째 음절에 강세를 둡니다. 반장음은 따로 표시하지 않습니다. 용언에서 차용한 비모음과 어절 사이 연음은 계산하지 않습니다.</p></details><p>어휘별 휴지형을 표시합니다. ˈ는 강세, 점은 음절 경계입니다. 연속 모음은 각각 한 음절이며 비음 앞 모음을 일괄 비모음화하지 않습니다. ŋ은 k·g 앞으로 제한합니다. vr과 어말 v는 섬의 설계값입니다. 팽폴 지역에서 직접 확인한 규칙은 아닙니다. <a href="https://arbres.iker.cnrs.fr/index.php?title=Syllabe">음절 자료</a> · <a href="https://github.com/Ofis-publik-ar-brezhoneg/phonetic-breton-corpus">음성사전</a>. 용언 차용어 대체와 문법·어순 변환은 지원하지 않습니다.</p></article></aside></main>
 <script>
 // Levele 1.37.4 · 공통 입력 처리 및 pef.js
-const levRoot={};
-/* 에냥-포브르 조어(PEF) 처리기: 조어 어근에서 에냥어형(1000년)과 포브르어형(1600년)을 만들고,
-   에클라이아어 변환기 입력으로 바꿈. 규칙의 근거와 측정은 docs/pef.md, 어근 생성기는 tools/pef3.py.
-   기호: 방출음 P T K, 구개수 q, 마찰 x(구개수) S(ʃ), 비음 m n N(ŋ), 장모음 A E I O U(첫 음절만), 약모음 ə, 활음 w j
-   음절 (C)V(C), 어두에는 파열음+유음 자음군 가능, 점(.) 또는 밑줄(_)로 음절을 직접 나눌 수 있음. 점이 없으면 자음 하나는 뒤 음절의 첫소리, 둘이면 앞은 끝소리. */
-(function (root) {
-  "use strict";
-  var VOW = "aeiouəɛɔyøAEIOU";
-  var isV = function (c) { return VOW.indexOf(c) >= 0; };
-
-  /* 문자열 → 음절 배열 [{on, nu, co}] */
-  function parse(str) {
-    var s = str.normalize("NFC").replace(/_/g, ".");   /* 변환기 입력에서는 점이 구두점이라 _로도 음절을 나눔 */
-    var parts = s.indexOf(".") >= 0 ? s.split(".") : null;
-    var syl = [];
-    function one(t) {
-      var m = t.match(/^([^aeiouəɛɔyøAEIOU]*)([aeiouəɛɔyøAEIOU])([^aeiouəɛɔyøAEIOU]*)$/);
-      if (!m) return null;
-      return { on: m[1], nu: m[2], co: m[3] };
-    }
-    if (parts) {
-      for (var i = 0; i < parts.length; i++) { var x = one(parts[i]); if (!x) return null; syl.push(x); }
-      return syl;
-    }
-    var chars = Array.from(s), i = 0, n = chars.length;
-    var cur = { on: "", nu: "", co: "" };
-    var cons = "";
-    while (i < n) {
-      var c = chars[i];
-      if (isV(c)) {
-        if (cur.nu) {
-          /* 앞 음절 끝 자음 처리 */
-          if (cons.length >= 2) { cur.co = cons.slice(0, cons.length - 1); cons = cons.slice(-1); }
-          syl.push(cur); cur = { on: cons, nu: c, co: "" };
-        } else { cur.on = cons; cur.nu = c; }
-        cons = "";
-      } else cons += c;
-      i++;
-    }
-    if (!cur.nu) return null;
-    cur.co = cons; syl.push(cur);
-    return syl;
-  }
-  function str(syl) { return syl.map(function (x) { return x.on + x.nu + x.co; }).join("."); }
-
-  /* ---------- 에냥어 (1000년) ---------- */
-  function sylParts(s) { return s.split(".").map(function (t) { var m = t.match(/^([^aeiouəɯAEIOU]*)(.*?)([^aeiouəɯAEIOU]*)$/); return { on: m[1], nu: m[2], co: m[3] }; }); }
-  function sylStr(a) { return a.map(function (x) { return x.on + x.nu + x.co; }).join("."); }
-  /* 안쪽 모음이 빠져 만들어지는 자음군 중 에클라이아어에서 합법인 것 */
-  var LEGAL_CL = function (c1, c2) { return (c1 === c2) || ("lrsʃ".indexOf(c1) >= 0 && "ptksʃlr".indexOf(c2) >= 0) || ("ptk".indexOf(c1) >= 0 && "lr".indexOf(c2) >= 0) || (c1 === "k" && c2 === "s"); };
-  function egnand(syl) {
-    var s = str(syl);
-    var m0 = { z: "t", c: "s", f: "p", "ɛ": "e", "ɔ": "a", y: "i", "ø": "e" };                // E0 새 조어 음소 θ(z) ç(c) ɸ(f) ɣ(v) ɛ ɔ y ø의 에냥어 반영
-    s = s.replace(/[zcfɛɔyø]/g, function (c) { return m0[c]; }).replace(/v/g, "");
-    s = s.replace(/[PTK]/g, function (m) { return { P: "p", T: "t", K: "k" }[m]; });         // E1 방출음이 평음에 합류
-    s = s.replace(/q/g, "k");                                                                 // E2 구개수 폐쇄음은 k
-    s = s.replace(/[xh]/g, "");                                                               // E3 구개수 마찰음과 후음 탈락(모음 연속이 생김)
-    s = s.replace(/I/g, "ai").replace(/U/g, "au").replace(/E/g, "ei").replace(/O/g, "ou");   // E4 장모음 이중모음화(첫 음절 강세), A는 a로 단축
-    s = s.replace(/[mnN](?=\.?[bdg])/g, "");                                                  // E5 유성 폐쇄음 앞 비음 탈락
-    s = s.replace(/[bdg]/g, function (m) { return { b: "p", d: "t", g: "k" }[m]; });         // E6 유성 폐쇄음이 무성음에 합류
-    s = s.replace(/^n/, "l");                                                                 // E7 n: 어두 l, 모음 사이 r, 순음 앞 m, 어말 m
-    s = s.replace(/([aeiouəA])(\.?)n(?=[aeiouəA])/g, "$1$2r");
-    s = s.replace(/n(?=\.?[pP])/g, "m").replace(/N/g, "m").replace(/n$/, "m").replace(/n/g, "r");
-    s = s.replace(/j/g, "i").replace(/w/g, "u");                                              // E8 활음은 모음으로
-    s = s.replace(/ə/g, "ɯ").replace(/A/g, "a");                                              // E9 약모음 ɯ
-    s = s.replace(/k(?=\.?[ptsmrl])/g, "i");                                                  // E10 음절말 k 모음화(ak.ta→aita)
-    s = s.replace(/p(?=\.?[ktsmrl])/g, "u");                                                  // E11 음절말 p 모음화
-    s = s.replace(/(?<![aeiouɯ])[iu](?=(?:\.|[^aeiouɯ.])*a)/g, function (c) { return c === "i" ? "e" : "o"; });   // E12 a-움라우트: 뒤 모음이 a이면 i>e, u>o
-    s = s.replace(/k(?=\.?i)/g, "ʃ");                                                         // E13 k가 i 앞에서 ʃ로
-    var a = sylParts(s), n = a.length, i;
-    for (i = 1; i < n - 1; i++) a[i].nu = a[i].nu.replace(/^[eo]$/, "ɯ");                    // E14 강세 없는 안쪽 음절의 짧은 e o가 ɯ로
-    var out = [];
-    for (i = 0; i < n; i++) {                                                                 // E15 안쪽 ɯ 탈락(합법 자음군이 될 때만)
-      var x = a[i];
-      if (i > 0 && i < n - 1 && x.nu === "ɯ" && x.co === "" && out.length) {
-        var prev = out[out.length - 1], c2 = a[i + 1].on;
-        if (prev.co === "" && x.on.length === 1 && c2.length === 1 && LEGAL_CL(x.on, c2)) { prev.co = x.on; continue; }
-      }
-      out.push(x);
-    }
-    a = out; n = a.length;
-    if (n >= 3) {                                                                             // E16 l r s ʃ 뒤 어말 약모음 탈락
-      var L = a[n - 1], P = a[n - 2];
-      if (/^[ɯeo]$/.test(L.nu) && L.co === "" && P.co === "" && L.on.length === 1 && "lrsʃ".indexOf(L.on) >= 0) { P.co = L.on; a.pop(); }
-    }
-    s = sylStr(a);
-    [["au", "o"], ["eu", "u"], ["ou", "u"], ["iu", "u"], ["oi", "ei"], ["ui", "i"], ["ɯi", "i"], ["ii", "i"]].forEach(function (p) { s = s.split(p[0]).join(p[1]); });   // E17 이중모음은 ai ei만 남김
-    s = s.replace(/\./g, "").replace(/S/g, "ʃ");
-    s = s.replace(/(?<=[tsʃrl])ɯ/g, "i").replace(/ɯ(?=[tsʃrl])/g, "i");                      // E18 ɯ는 설정음 옆에서 i로(순음·연구개음 옆에서는 ɯ로 남음)
-    s = s.replace(/s(?=i)/g, "ʃ").replace(/o(?=l)/g, "a").replace(/(?<=i)s/g, "ʃ");         // E19 s가 i 곁에서 ʃ로, E20 o가 l 앞에서 a로
-    return s.replace(/l([^l]*)l/, "l$1r");                                                    // E21 l…l 이화
-  }
-
-  /* ---------- 포브르어 (1600년) ---------- */
-  var LEGAL_F = /^(?:[ptkbdgnmsxljwh]|[pkbg]l|[px]|tx|[hlsxnm][ptkbdgnmsxlj])$/;
-  function fovre(syl0) {
-    var S = syl0.map(function (x) { return { on: x.on, nu: x.nu, co: x.co }; }), n = S.length, i;
-    var mp = { P: "b", T: "d", K: "g", q: "x", r: "x", S: "s", N: "n", z: "t", c: "j", f: "h", v: "g" };
-    var vm = { "ɛ": "a", "ɔ": "o", y: "u", "ø": "o" };
-    S.forEach(function (x) { x.nu = vm[x.nu] || x.nu; });
-    var mapc = function (t) { return Array.from(t).map(function (c) { return mp[c] || c; }).join(""); };
-    S.forEach(function (x) { x.on = mapc(x.on); x.co = mapc(x.co); });          // F1
-    var sh = { A: "o", E: "a", I: "e", O: "u", U: "i" };
-    S.forEach(function (x) { x.nu = sh[x.nu] || x.nu; });                                  // F2
-    for (i = 0; i < n - 1; i++) {                                                          // F3
-      var nxt = S[i + 1];
-      if (nxt.nu === "i" || nxt.on === "j") S[i].nu = { o: "e", u: "i" }[S[i].nu] || S[i].nu;
-    }
-    /* F4(Verner 유성화)와 F5(강세 없는 모음 ə 약화)는 기존 포브르어 단어와 맞지 않아 두지 않음 */
-    for (i = 0; i < n - 1; i++) {                                                          // F6
-      var c = S[i].co, nx = S[i + 1].on;
-      if ((c === "m" || c === "n") && (nx === "b" || nx === "d" || nx === "g")) {
-        S[i].co = ""; S[i + 1].on = { b: "ƀ", d: "đ", g: "ǥ" }[nx];
-      } else if ((c === "m" || c === "n") && (nx === "p" || nx === "t" || nx === "k")) S[i].co = "h";
-    }
-    for (i = 1; i < n; i++) {                                                              // F8
-      if (S[i].on === "" && S[i - 1].co === "") {
-        var pv = S[i - 1].nu;
-        if (pv === "ə") S[i - 1].nu = "";   /* 활음 삽입은 하지 않고 모음 연속을 둠 */
-      }
-    }
-    var f = S.map(function (x) { return x.on + x.nu + x.co; }).join("");
-    f = fovNew(f);
-    var C = "[ptkbdgnmsxljwhƀđǥ]";
-    var re9 = new RegExp("(?<=[aeiouə])(" + C + ")ə(" + C + ")(?=[aeiouə])", "g");
-    for (var k = 0; k < 2; k++) f = f.replace(re9, function (m, a, b) { return LEGAL_F.test(a + b) ? a + b : m; });   // F9
-    f = f.replace(/(?<=[aeiou])([lsxnmh])ə$/, "$1");                                       // F10
-    f = f.replace(/k(?=i)/g, "p").replace(/s$/, "h").replace(/a(?=l)/g, "e");              // F11 i 앞 k→p, F12 어말 s→h, F13 l 앞 a→e
-    f = f.replace(/t(?=u)/g, "p").replace(/(?<=[aeiouə])s(?=[aeiouə])/g, "h");           // F14 u 앞 t→p, F15 모음 사이 s→h
-    return "%" + f;
-  }
-
-
-  /* ---------- 포브르어 후기 규칙 (F9 이전에 적용, 이어서 안쪽 ə 탈락) ---------- */
-  function fovNew(f) {
-    f = f.replace(/(?<=[aeiouə])([ptk])(?=[aeiouə])/g, function (m, c) { return { p: "b", t: "d", k: "g" }[c]; });   // F16 모음 사이 무성 폐쇄음 유성화
-    f = f.replace(/(?<=[aeiouə][^aeiouə]{0,2})[aeo](?=[^aeiouə]{1,2}[aeiouə])/g, "ə");           // F17 안쪽 음절 a e o가 ə로
-    f = f.replace(/d(?=i)/g, "j").replace(/t(?=i)/g, "s").replace(/g(?=[ie])/g, "j");            // F18 i 앞 구개음화
-    f = f.replace(/(?<=[^aeiouə][aeiou][^aeiouə]*)[aeo]$/, "ə");                                  // F19 어말 a e o가 ə로
-    f = f.replace(/(?<=[aeiouə])x(?=[aeiouə])/g, "h");                                            // F20 모음 사이 x→h
-    f = f.replace(/^([^aeiouə]*)([aeiou])(?=[^aeiouə]?[aeiouə])/, function (m, c, v) { return c + { a: "o", o: "u", u: "i", i: "e", e: "a" }[v]; });   // F21 강세 열린 음절 단모음 순환 이동
-    f = f.replace(/s(?=[ptkmnl])/g, "h");                                                         // F22 음절말 s→h
-    f = f.replace(/(?<=[aeiouə])k(?=[aeiouə])/g, "x").replace(/(?<=[aeiouə])g(?=[aeiouə])/g, "x");   // F23 모음 사이 연구개음 마찰음화
-    return f;
-  }
-
-  /* ---------- 에클라이아어 차용 (bToA) ---------- */
-  function toEklaiaFromEgnand(b) {
-    var s = b.replace(/s(?=[aeiouɯ]|$)/g, "c").replace(/ʃ/g, "s");
-    s = s.replace(/ɯ/g, "u").replace(/m/g, "p").replace(/n/g, "t");
-    if (/^[^aeiouy]{2}/.test(s)) { var v = s.match(/[aeiouy]/); s = (v ? v[0] : "a") + s; }
-    return s.replace(/tk/g, "kk").replace(/tp/g, "pp").replace(/pk/g, "kk");
-  }
-
-  /* PEF 어근 → {syl, pef, egnand(에냥어형), eklaia(에클라이아어 입력형), fovre(포브르어형)} (잘못된 입력이면 null) */
-  function derive(root) {
-    var syl = parse(root);
-    if (!syl) return null;
-    var eg = egnand(syl);
-    return { syl: syl, pef: str(syl), egnand: eg, eklaia: toEklaiaFromEgnand(eg), fovre: fovre(syl) };
-  }
-
-  root.PEF = { parse: parse, egnand: egnand, fovre: fovre, toEklaia: toEklaiaFromEgnand, derive: derive };
-  if (typeof module !== "undefined" && module.exports) module.exports = root.PEF;
-})(levRoot);
-
 const inputStage=(()=>{
 function esc(ch) { return "\\^$.*+?()[]{}|/".indexOf(ch) >= 0 ? "\\" + ch : ch; }
 function escClass(ch) { return "\\]^-[".indexOf(ch) >= 0 ? "\\" + ch : ch; }
@@ -468,13 +302,13 @@ var A_MED_OK = /^(?:[ptkcsvrl]|([ptkcsvrl])\1|[ptkcvsr]l|[ptkvs]r|ks|[lrs][ptkcs
 var ELIDE = { le: "l", pe: "p", ti: "t", va: "v", sa: "s", kal: "kal",
   ire: "ir", are: "ar", ave: "av", ito: "it", epa: "ep", asti: "ast", apli: "apl", orta: "ort", areta: "aret", ake: "ak" };
 var ELIDE_KEYS = "le|pe|ti|va|sa|kal|ire|are|ave|ito|epa|asti|apli|orta|areta|ake";
-var ELIDE_RE = new RegExp("(^|[-|·*+%])(" + ELIDE_KEYS + ")([-|])", "gu");
-var ELIDE_END_RE = new RegExp("(^|[-|+%])(" + ELIDE_KEYS + ")([-|])$", "u");
+var ELIDE_RE = new RegExp("(^|[-|·*+])(" + ELIDE_KEYS + ")([-|])", "gu");
+var ELIDE_END_RE = new RegExp("(^|[-|+])(" + ELIDE_KEYS + ")([-|])$", "u");
 var A_VOWEL = /[aeiouyɯə]/u;
 /* 뒤에 오는 입력(rest)을 보고 표지 p가 축약되는지 판정 */
 function elidesBefore(p, rest) {
-  if (/^[%&|]*@k/u.test(rest)) return false;
-  var r = rest.replace(/^[@%&|]+/u, "");
+  if (/^[|]*@k/u.test(rest)) return false;
+  var r = rest.replace(/^[@|]+/u, "");
   var c0 = r.charAt(0), c1 = r.charAt(1);
   if (!c0 || !/\p{L}/u.test(c0)) return false;
   if (A_VOWEL.test(c0)) return true;
@@ -532,7 +366,7 @@ const cats=parseCats([
 "P=ƀđǥ",
 "R=uoyøœɔõỹũóǿúý",
 "B=-'|",
-"X=@%&",
+"X=@",
 "D=ptkbdgfvszʃʒmnɲlʁ",
 "H=mnŋžz",
 "E=ptkcs",
@@ -581,16 +415,7 @@ function islandWord(raw,rite,weak=false){
  return [rite?riteWrite(ipa.replace(/[ˈ.]/g,'')):write(ipa),ipa]
  }
  let x=token.toLowerCase()
- if(x.startsWith('$')){
- try{
- const f=x.startsWith('$%'),q=levRoot.PEF.derive(x.slice(f?2:1))
- x=f?q.fovre:q.eklaia
- if(!x)return null
- note('조어 변환',x)
- }catch{return null}
- }
- if(!/^([%&@]*[aeiouyptkcslvrnzžmŋbdgf]+)(?:[-'|~+=][%&@]*[aeiouyptkcslvrnzžmŋbdgf]+)*$/.test(x)||(!/[%&]/.test(x)&&/[bdgf]/.test(x)))return null
- if(/[%&]/.test(x)){const label=x.includes('%')?'포브르어 입력':'학술 차용어';x=x.replace(/[%&]/g,'');note(label,x)}
+ if(!/^@?[aeiouyptkcslvrnzžmŋ]+(?:[-'|~+=]@?[aeiouyptkcslvrnzžmŋ]+)*$/.test(x))return null
  if(/[|~+]/.test(x)){x=x.replace(/[|~+]/g,'');note('형태소 결합',x)}
  const old=x
  x=inputStage.nasal(x)
@@ -886,7 +711,7 @@ function render(){
  $('limit').textContent=data.length>300?'처음 300개 단어까지 분석합니다.':''
  renderWords({items:data})
 }
-for(const key of "@-=^|'~·/%&$_#;"){
+for(const key of "@-=^|'~·/#;"){
  const btn=document.createElement('button')
  btn.type='button';btn.textContent=key
  btn.onclick=()=>{const e=$('src');insertAtCaret(e,key);e.focus();render()}
