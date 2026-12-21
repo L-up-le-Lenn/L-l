@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Lěl v0.4.0 · Lěnn 변환기</title>
+<title>Lěl v0.4.1 · Lěnn 변환기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 왼쪽 입력·결과, 오른쪽 규칙 편집기. 좁은 화면에서는 위아래로 쌓임 */
@@ -54,8 +54,24 @@ pre{font:14px/1.85 var(--font-code)}
 nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 article button{float:right;font-size:13px} input{accent-color:var(--accent)}
 a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}section,aside{padding:16px}h1{font-size:36px}}
-[hidden]{display:none!important}#tabs{margin:0 0 18px}#tabs button{background:var(--surface);color:var(--fg)}#tabs [aria-pressed=true]{background:var(--fg);color:var(--surface)}input:not([type=checkbox]){max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:inherit;font:inherit}form,#gen label{margin:14px 0}.entry{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1.4fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}@media(max-width:650px){.entry{grid-template-columns:1fr 1fr}form{display:grid;gap:6px}} dialog{max-width:min(92vw,450px);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233688}#notice{color:var(--accent)}.entry button{font-size:14px} table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px}td:first-child,th:first-child{text-align:left}details{margin:14px 0}summary{cursor:pointer;color:var(--accent)}#ranges input{width:86px;margin:3px}.guide{padding:12px;background:var(--surface);border-radius:8px}</style>
-<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.4.0 · 시험판</small>
+[hidden]{display:none!important}#tabs{margin:0 0 18px}#tabs button{background:var(--surface);color:var(--fg)}#tabs [aria-pressed=true]{background:var(--fg);color:var(--surface)}input:not([type=checkbox]){max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:inherit;font:inherit}form,#gen label{margin:14px 0}.entry{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1.4fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}@media(max-width:650px){.entry{grid-template-columns:1fr 1fr}form{display:grid;gap:6px}} dialog{max-width:min(92vw,450px);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233688}#notice{color:var(--accent)}.entry button{font-size:14px} table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px}td:first-child,th:first-child{text-align:left}details{margin:14px 0}summary{cursor:pointer;color:var(--accent)}#ranges input{width:86px;margin:3px}.guide{padding:12px;background:var(--surface);border-radius:8px}.words { display: grid; gap: 0; }
+.word { border-top: 1px solid var(--line); }
+.word:first-child { border-top: 0; }
+.word > button {
+  width: 100%; text-align: left; border: 0; border-radius: 0; background: transparent; padding: 8px 2px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--font-lang); font-size: 0.98rem; color: var(--fg);
+}
+.word > button:hover { background: var(--accent-soft); color: var(--fg); }
+.word > button span { overflow-wrap: anywhere; min-width: 0; }
+.word > button span:nth-child(4) { color: var(--accent); }
+.word-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 2px 4px; }
+.trace { padding: 4px 2px 12px; display: grid; gap: 10px; }
+.trace h3 { margin: 0; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
+.trace ol { margin: 0; padding-left: 1.4em; display: grid; gap: 2px; }
+.trace li { font-size: 0.85rem; overflow-wrap: anywhere; }
+.trace code { font-family: var(--font-code); font-size: 0.82rem; color: var(--muted); }
+.trace .res { font-family: var(--font-lang); font-size: 1rem; }.word>button{float:none}.word-head{margin-top:12px;color:var(--muted);font-size:13px}.ko-sm{display:block;font:13px var(--font-ui);color:var(--muted)}.trace code{white-space:pre-wrap}.trace .res{display:inline;color:var(--accent)}.trace[hidden]{display:none}.word>button[aria-expanded=true]{background:var(--accent-soft)}#ko,#kr{font:16px var(--font-ui);color:var(--muted)}</style>
+<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.4.1 · 시험판</small>
 <h1>Lěl le Lěnn</h1>에라뉴어 입력형을 통속어와 전례어의 표기와 발음으로 바꿉니다.</header><details class="guide"><summary>지원 기호와 입력법 · 에라뉴어 / 통속어 / 전례어</summary>
 <p>입력 모음 a e i o u y · 자음 p t k c s v r l · 비음형 m n ŋ ž z. 대문자도 읽습니다. IPA와 변환된 철자는 검색에 사용하세요.</p>
 <p>@는 단어 앞에서 p t k c s를 각각 m n ŋ ž z로 바꿉니다. ž는 [d͡ʒ], z는 [ʒ]입니다. le-는 소유 접어이며 뒤에 @를 붙일 수 있습니다. 다른 접어 연쇄와 본토 전용 기호는 지원하지 않습니다.</p>
@@ -83,8 +99,8 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 <textarea id="src" spellcheck="false" placeholder="단어나 문장을 입력하세요"></textarea>
 <nav><button id="run">변환</button><button data-s="">지우기</button></nav>
 <article><button data-copy="spell">복사</button><b id="outTitle">통속어 표기</b><output id="spell"></output></article>
-<article><button data-copy="ipa">복사</button><b>발음 · IPA</b><output id="ipa"></output></article>
-<article><button data-copy="rs">복사</button><b>전례어 표기</b><output id="rs"></output></article><article><button data-copy="ri">복사</button><b>독송 · IPA</b><output id="ri"></output></article><article><h2>단어별 변화</h2><select id="word" aria-label="분석할 단어"></select><pre id="trace"></pre></article>
+<article><button data-copy="ipa">복사</button><b>발음 · IPA</b><output id="ipa"></output><output id="ko"></output></article>
+<article><button data-copy="rs">복사</button><b>전례어 표기</b><output id="rs"></output></article><article><button data-copy="ri">복사</button><b>독송 · IPA</b><output id="ri"></output><output id="kr"></output></article><article><h2>단어별 분석</h2><small>단어를 눌러 적용된 규칙을 확인하세요. 한글 독음은 근사치입니다.</small><nav><button id="openAll">모두 펼치기</button><button id="closeAll">모두 접기</button></nav><div class="word-head"><span>입력형</span><span>통속어</span><span>전례어</span></div><div id="words" class="words"></div><small id="limit"></small></article>
 </section>
 <aside><h2>변화 규칙</h2>
 <p>어근 첫 음절에 강세를 둡니다. 아래 시험 규칙을 바꾸면 결과가 즉시 갱신됩니다.</p>
@@ -150,20 +166,184 @@ function convert(raw){
  if(name||/^[A-Z]/.test(raw)&&!prefix)spelling=spelling[0].toUpperCase()+spelling.slice(1)
  return [prefix+spelling,(prefix?'lɛ ':'')+x,[raw,...log].join('\n')]
 }
+var JL = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+var JV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+var JT = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+var K_ON = { p: "ㅍ", b: "ㅂ", t: "ㅌ", d: "ㄷ", k: "ㅋ", g: "ㄱ", f: "ㅍ", v: "ㅂ", s: "ㅅ", z: "ㅈ", "ʃ": "ㅅ", "ʒ": "ㅈ", m: "ㅁ", n: "ㄴ", "ɲ": "ㄴ", l: "ㄹ", "ʁ": "ㄹ", h: "ㅎ" };
+var K_V = { i: "ㅣ", e: "ㅔ", "ɛ": "ㅔ", a: "ㅏ", "ɑ": "ㅏ", o: "ㅗ", "ɔ": "ㅗ", u: "ㅜ", y: "ㅟ", "ø": "ㅚ", "œ": "ㅚ", "ə": "ㅡ" };
+var K_VN = { "ɛ": "ㅐ", e: "ㅐ", "ɑ": "ㅏ", a: "ㅏ", "ɔ": "ㅗ", o: "ㅗ", "œ": "ㅚ", "ø": "ㅚ" };
+var K_YV = { a: "ㅑ", "ɑ": "ㅑ", e: "ㅖ", "ɛ": "ㅖ", i: "ㅣ", o: "ㅛ", "ɔ": "ㅛ", u: "ㅠ", y: "ㅟ", "ø": "ㅚ", "œ": "ㅚ", "ə": "ㅠ" };
+var K_YVN = { "ɛ": "ㅒ", e: "ㅒ", "ɑ": "ㅑ", a: "ㅑ", "ɔ": "ㅛ", o: "ㅛ", "œ": "ㅚ", "ø": "ㅚ" };
+var K_WV = { a: "ㅘ", "ɑ": "ㅘ", e: "ㅞ", "ɛ": "ㅞ", i: "ㅟ" };
+var K_VOW = "ieɛaɑoɔuyøœə";
+
+function koSegments(ipa) {
+  var c = Array.from(ipa.replace(/[ˈ‿.]/g, "")), segs = [];
+  for (var i = 0; i < c.length; i++) {
+    var ch = c[i];
+    if (K_VOW.indexOf(ch) >= 0) {
+      var nas = c[i + 1] === "̃";
+      if (nas) i++;
+      segs.push({ t: "V", v: ch, nas: nas });
+    } else if (ch === "j" || ch === "w" || ch === "ɥ") segs.push({ t: "G", v: ch });
+    else if (K_ON[ch]) segs.push({ t: "C", v: ch });
+  }
+  /* 장음(같은 자음·모음 연속)은 한글 표기에서 하나로 */
+  return segs.filter(function (x, i) {
+    var p = segs[i - 1];
+    return !(p && p.t !== "G" && p.t === x.t && p.v === x.v && !!p.nas === !!x.nas);
+  });
+}
+function toHangul(ipa) {
+  var s = koSegments(ipa), syl = [];
+  function add(on, v, coda) { syl.push({ on: on || "ㅇ", v: v, coda: coda || "" }); }
+  function vowelOf(seg, table, ntable) { return seg.nas ? (ntable[seg.v] || K_VN[seg.v] || "ㅏ") : (table[seg.v] || "ㅡ"); }
+  function last() { return syl[syl.length - 1]; }
+  for (var i = 0; i < s.length; i++) {
+    var x = s[i], nx = s[i + 1], pv = s[i - 1];
+    if (x.t === "V") { add("ㅇ", vowelOf(x, K_V, K_VN), x.nas ? "ㅇ" : ""); continue; }
+    if (x.t === "G") {
+      if (x.v === "j") {
+        if (nx && nx.t === "V") {
+          if (nx.v === "ø" || nx.v === "œ" || !pv) { add("ㅇ", "ㅣ"); }
+          else if (pv.t === "V") { add("ㅇ", vowelOf(nx, K_YV, K_YVN), nx.nas ? "ㅇ" : ""); i++; }
+          else add("ㅇ", "ㅣ");
+        } else add("ㅇ", "ㅠ");
+      } else if (x.v === "w") {
+        if (nx && nx.t === "V" && !nx.nas && K_WV[nx.v]) { add("ㅇ", K_WV[nx.v]); i++; }
+        else add("ㅇ", "ㅜ");
+      } else {
+        add("ㅇ", "ㅟ");
+        if (nx && nx.t === "V" && nx.v === "i" && !nx.nas) i++;
+      }
+      continue;
+    }
+    var on = K_ON[x.v];
+    if (nx && nx.t === "V") {
+      if (x.v === "l" && i > 0 && last() && !last().coda) last().coda = "ㄹ";
+      if (x.v === "ʃ" || x.v === "ɲ") add(on, vowelOf(nx, K_YV, K_YVN), nx.nas ? "ㅇ" : "");
+      else if (x.v === "ʒ" && nx.v === "ə" && !nx.nas) add(on, "ㅜ");
+      else add(on, vowelOf(nx, K_V, K_VN), nx.nas ? "ㅇ" : "");
+      i++; continue;
+    }
+    if (nx && nx.t === "G") {
+      if (x.v === "l" && i > 0 && last() && !last().coda) last().coda = "ㄹ";
+      if (nx.v === "j") { add(on, "ㅣ"); }
+      else if (nx.v === "w") { add(on, x.v === "ʃ" ? "ㅠ" : "ㅜ"); }
+      else { add(on, "ㅟ"); var n2 = s[i + 2]; if (n2 && n2.t === "V" && n2.v === "i" && !n2.nas) i++; }
+      i++; continue;
+    }
+    if ((x.v === "m" || x.v === "n" || x.v === "l") && last() && !last().coda) { last().coda = x.v === "m" ? "ㅁ" : x.v === "n" ? "ㄴ" : "ㄹ"; continue; }
+    if (x.v === "ʃ") add("ㅅ", "ㅠ");
+    else if (x.v === "ʒ") add("ㅈ", "ㅜ");
+    else if (x.v === "ɲ") add("ㄴ", "ㅠ");
+    else add(on, "ㅡ");
+  }
+  return syl.map(function (y) {
+    return String.fromCharCode(0xAC00 + (JL.indexOf(y.on) * 21 + JV.indexOf(y.v)) * 28 + JT.indexOf(y.coda));
+  }).join("");
+}
+
+
+Object.assign(K_ON,{r:'ㄹ',ŋ:'ㅇ',ʋ:'ㅂ',C:'ㅊ',Z:'ㅈ'})
+K_VOW+='ʌæ'
+Object.assign(K_V,{ʌ:'ㅓ',æ:'ㅐ'})
+Object.assign(K_YV,{ʌ:'ㅕ',æ:'ㅒ'})
+Object.assign(K_VN,{ʌ:'ㅓ',æ:'ㅐ',u:'ㅜ'})
+function reading(x){return x.split(' ').map(p=>toHangul(p.replaceAll('t͡s','C').replaceAll('d͡ʒ','Z'))).join(' ')}
+const descriptions={
+'비음형':'@ · p t k c s → m n ŋ ž z, 어두 ŋ 탈락',
+'접어 축약':'le- → l- / 모음 앞',
+'자음군 동화':'s와 이웃 자음 → 장자음','공통 동화':'s와 이웃 자음 → 장자음',
+'어말 모음 삽입':'어말 장애음 뒤 i 삽입',
+'유음 변화':'r 위치별 음위전환·모음화·장자음화 또는 d 합류',
+'모음 변화':'a → ʌ, e → jɛ, i → ja, o → ɛ, y → ju, u → ju·wa·a',
+'자음 변화':'s → t 또는 c, v → ʋ',
+'활음 조정':'비강세 자음 뒤 j 탈락 · jVj → jV',
+'순음 변화':'VʋV → Vː (같은 모음), 남은 ʋ → v',
+'모음 합류':'ʌu̯ → oː · 어두 wa → a → æ',
+'원순모음 합류':'au̯ → ɔː · u.ɔː → oː',
+'약모음 탈락':'비강세 ʌ → ∅ 또는 ə',
+'비음 변화':'어말 VN → Ṽ · 남은 ŋ → n',
+'어말 약화':'비강세 어말 ɛ 탈락',
+'길이 조정':'어말 장자음 단순화 · 장음과 파찰음의 IPA 표기',
+'유음 이동':'CVRC → CRVC (R = r, l)',
+'어말 전환':'vre → ver / 어말',
+'어말 축약':'약한 끝모음 탈락 · 어말 장자음 단순화',
+'독송':'c ž z → t͡s d͡ʒ ʒ · 어말 ʒ → ʃ'}
+function analysis(raw,r,t){
+ function parse(x){
+ let before=raw
+ const seq=x[2].split('\n').slice(1).map(l=>{
+ const [label,out]=l.split('   ')
+ const input=before;before=out
+ return {rule:label+' · '+(descriptions[label]||'')+'\n'+input,out}
+ })
+ if(x[2].includes('지원하지 않는 입력'))return [{rule:'지원하지 않는 입력',out:raw}]
+ return seq
+ }
+ return {word:true,raw,r,t,t1:parse(r),t2:parse(t),t3:[{rule:'통속어 표기',out:r[0]},{rule:'전례어 표기',out:t[0]}]}
+}
+function renderWords(res){
+ const opened=new Set(Array.from(document.querySelectorAll('.word > button[aria-expanded=true]'),b=>b.dataset.key))
+  var words = $("words");
+  words.innerHTML = "";
+  var shown = 0;
+  res.items.forEach(function (it) {
+    if (!it.word || shown >= 300) return;
+    shown++;
+    var wrap = document.createElement("div");
+    wrap.className = "word";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-expanded", "false");
+    [it.raw,it.r[0]+' ['+it.r[1]+']',it.t[0]+' ['+it.t[1]+']'].forEach(function (v, idx) {
+      var s = document.createElement("span"); s.textContent = v;
+      if (idx > 0) { var k = document.createElement("span"); k.className = "ko-sm"; k.textContent = reading(idx===1?it.r[1]:it.t[1]); s.appendChild(k); }
+      b.appendChild(s);
+    });
+    var tr = document.createElement("div");
+    tr.className = "trace"; tr.hidden = true;
+    b.dataset.key=shown+'-'+it.raw
+    if(opened.has(b.dataset.key)){tr.hidden=false;b.setAttribute('aria-expanded','true')}
+    const mean=[...own,...base].filter(x=>x[0].toLowerCase()===it.raw.toLowerCase()).map(x=>x[1])
+    if(mean.length){const note=document.createElement('small');note.textContent=mean.join(' · ');tr.appendChild(note)}
+    ;[['통속어 음운 규칙',it.t1],['전례어 음운 규칙',it.t2],['정서법',it.t3]].forEach(function (pair) {
+      var h = document.createElement("h3"); h.textContent = pair[0] + " (" + pair[1].length + ")";
+      var ol = document.createElement("ol");
+      if (!pair[1].length) { var li0 = document.createElement("li"); li0.textContent = "바뀐 것 없음"; ol.appendChild(li0); }
+      pair[1].forEach(function (step) {
+        var li = document.createElement("li");
+        var code = document.createElement("code"); code.textContent = step.rule;
+        var out = document.createElement("span"); out.className = "res"; out.textContent = "  →  " + step.out;
+        li.appendChild(code); li.appendChild(out); ol.appendChild(li);
+      });
+      var sec = document.createElement("div"); sec.appendChild(h); sec.appendChild(ol); tr.appendChild(sec);
+    });
+    b.addEventListener("click", function () {
+      tr.hidden = !tr.hidden;
+      b.setAttribute("aria-expanded", tr.hidden ? "false" : "true");
+    });
+    wrap.appendChild(b); wrap.appendChild(tr); words.appendChild(wrap);
+  });
+}
+
+for(const id of ['openAll','closeAll'])$(id).onclick=()=>{for(const b of document.querySelectorAll('.word > button'))if((b.getAttribute('aria-expanded')==='true')!==(id==='openAll'))b.click()}
 let data=[]
 function render(){
  const parts=$('src').value.split(/(@?[\p{Script=Latin}]+(?:-@?[\p{Script=Latin}]+)*)/u)
- data=[];let a='',b='',c='',d=''
+ data=[];let a='',b='',c='',d='',ko='',kr=''
  parts.forEach((p,i)=>{
  const r=i%2?convert(p):[p,p],t=i%2?ritual(p):[p,p]
  a+=r[0];b+=r[1];c+=t[0];d+=t[1]
- if(i%2)data.push([p,'통속어\n'+r[2]+'\n\n전례어\n'+t[2]])})
+ ko+=i%2?reading(r[1]):p;kr+=i%2?reading(t[1]):p
+ if(i%2)data.push(analysis(p,r,t))})
+ $('ko').textContent=ko;$('kr').textContent=kr
  $('rs').textContent=c;$('ri').textContent=d?'['+d+']':''
  $('spell').textContent=a;$('ipa').textContent=b?'['+b+']':''
- const w=$('word'),idx=w.selectedIndex;w.replaceChildren()
- data.forEach(([p],i)=>w.add(new Option(p,i)));w.selectedIndex=data[idx]?idx:0;w.hidden=!data.length;w.onchange()
+ $('limit').textContent=data.length>300?'처음 300개 단어까지 분석합니다.':''
+ renderWords({items:data})
 }
-$('word').onchange=()=>{$('trace').textContent=data[$('word').selectedIndex]?.[1]||''}
 $('src').oninput=$('rules').onchange=$('run').onclick=render
 $('reset').onclick=()=>{for(const k in options)$(k).checked=$(k).defaultChecked;render()}
 for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>{$('src').value=b.dataset.s;render();$('src').focus()}
