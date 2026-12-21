@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Lěl v0.6.0 · Lěnn 변환기</title>
+<title>Lěl v0.6.1 · Lěnn 변환기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 왼쪽 입력·결과, 오른쪽 규칙 편집기. 좁은 화면에서는 위아래로 쌓임 */
@@ -71,7 +71,7 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 .trace li { font-size: 0.85rem; overflow-wrap: anywhere; }
 .trace code { font-family: var(--font-code); font-size: 0.82rem; color: var(--muted); }
 .trace .res { font-family: var(--font-lang); font-size: 1rem; }.word>button{float:none}.word-head{margin-top:12px;color:var(--muted);font-size:13px}.ko-sm{display:block;font:13px var(--font-ui);color:var(--muted)}.trace code{white-space:pre-wrap}.trace .res{display:inline;color:var(--accent)}.trace[hidden]{display:none}.word>button[aria-expanded=true]{background:var(--accent-soft)}#ko,#kr{font:16px var(--font-ui);color:var(--muted)}</style>
-<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.6.0 · 시험판</small>
+<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.6.1 · 시험판</small>
 <h1>Lěl le Lěnn</h1>에라뉴어 입력형을 통속어와 전례어의 표기와 발음으로 바꿉니다.</header><details class="guide"><summary>지원 기호와 입력법 · 에라뉴어 / 통속어 / 전례어</summary>
 <p>입력 모음 a e i o u y · 자음 p t k c s v r l · 비음형 m n ŋ ž z. 대문자도 읽습니다. IPA와 변환된 철자는 검색에 사용하세요.</p>
 <p><code>@</code> 오른쪽부터 비음형을 만들며 <code>=</code> 뒤 인칭 어미는 제외합니다. p t k c s → m n ŋ ž z. 절대 어두 ŋ은 탈락합니다. ž [d͡ʒ], z [ʒ].</p>
@@ -108,7 +108,7 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 <aside><h2>변화 규칙</h2>
 <p>통속어는 어근 첫 음절에 강세를 둡니다. 비강세 j 조정, 모음 사이 ʋ의 변화, 원순모음 합류, 어말 비모음화를 거쳐 자음 뒤 비강세 어말 ɛ를 탈락시킵니다.</p>
 <article><h2>입력과 표기</h2>
-<p>접어와 접두사는 상단의 기호 안내를 따릅니다. le-@ekate는 통속어에서 하나의 고유명사로 읽습니다.</p>
+<p>접어와 접두사는 상단의 기호 안내를 따릅니다. le-@ekate는 통속어와 전례어 모두에서 하나의 고유명사로 읽습니다.</p>
 <p>카론은 /j/를 나타냅니다. ǎ · ě · ǔ · ǒ는 각각 ja · jɛ · ju · jʌ입니다. ua는 wa, oo는 ɔː, au는 oː로 적습니다. 어말 비모음은 물결표로 표시합니다.</p>
 <p>발음 변환 전용입니다. 문법 번역은 지원하지 않습니다. 미지원 입력은 원문으로 남깁니다.</p>
 <a href="https://github.com/L-up-le-Lenn/L-l">GitHub</a>　<a href="https://github.com/Lie-l-Eclea/lie/blob/main/Language/Island.md">설정집</a></article><article><h2>전례어 · 계승어 독송형</h2><p>공통 자음 동화 뒤 어두의 유음 이동과 어말 약모음 축약을 적용합니다. ou는 /u/, u는 /y/입니다.</p><details><summary>전례어의 음절 구조</summary><p>초성군 pr pl tr kr kl vr, 종성군 kr pl rn rl rs st sk str mpl을 허용합니다. 모음 사이에서는 허용된 두 자음을 다음 음절로 보내고 나머지 두 자음은 나눕니다. 말끝에서 허용되지 않는 자음군이 생기면 약모음을 보존합니다.</p><p>모음 연속은 분리하고 어근 끝에서 둘째 음절에 강세를 둡니다. 반장음은 따로 표시하지 않습니다. 용언에서 차용한 비모음과 어절 사이 연음은 계산하지 않습니다.</p></details><p>어휘별 휴지형을 표시합니다. ˈ는 강세, 점은 음절 경계입니다. 연속 모음은 각각 한 음절이며 비음 앞 모음을 일괄 비모음화하지 않습니다. ŋ은 k·g 앞으로 제한합니다. vr과 어말 v는 섬의 설계값입니다. 팽폴 지역에서 직접 확인한 규칙은 아닙니다. <a href="https://arbres.iker.cnrs.fr/index.php?title=Syllabe">음절 자료</a> · <a href="https://github.com/Ofis-publik-ar-brezhoneg/phonetic-breton-corpus">음성사전</a>. 용언 차용어 대체와 문법·어순 변환은 지원하지 않습니다.</p></article></aside></main>
@@ -605,7 +605,7 @@ function islandWord(raw,rite,weak=false){
  if(sep==='-'&&Object.hasOwn(inputStage.ELIDE,p)&&inputStage.elidesBefore(p,orig[i/2+1])){
  p=inputStage.ELIDE[p];sep="'";note('접어 축약',sp+p+sep+bits.slice(i+2).join(''))
  }
- if(!rite&&name){bits[bits.length-1]=p+bits.at(-1);break}
+ if(name){bits[bits.length-1]=p+bits.at(-1);note('고유명사 융합',bits.at(-1));break}
  const v=weakForm(p,rite)
  sp+=v[0]+sep;ip+=v[1]
  }
@@ -617,7 +617,7 @@ function islandWord(raw,rite,weak=false){
  let ipa=ip+result[1]
  if(ip&&rite&&result[1].startsWith('ˈ')&&!/[aeiouy]/.test(ip))ipa='ˈ'+ip+result[1].slice(1)
  if(ip)note('접어 결합',ipa)
- return [inputStage.capitalizeParts(inputStage.capitalize(sp+result[0],token),token),ipa]
+ return [name?inputStage.capitalize(result[0],'L'):inputStage.capitalizeParts(inputStage.capitalize(sp+result[0],token),token),ipa]
  }
  const parts=raw.split(/[·*]/)
  let sp='',ip=''
