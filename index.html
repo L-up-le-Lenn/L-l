@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Lěl v0.3.0 · Lěnn 변환기</title>
+<title>Lěl v0.4.0 · Lěnn 변환기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 왼쪽 입력·결과, 오른쪽 규칙 편집기. 좁은 화면에서는 위아래로 쌓임 */
@@ -54,9 +54,13 @@ pre{font:14px/1.85 var(--font-code)}
 nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 article button{float:right;font-size:13px} input{accent-color:var(--accent)}
 a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}section,aside{padding:16px}h1{font-size:36px}}
-[hidden]{display:none!important}#tabs{margin:0 0 18px}#tabs button{background:var(--surface);color:var(--fg)}#tabs [aria-pressed=true]{background:var(--fg);color:var(--surface)}input:not([type=checkbox]){max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:inherit;font:inherit}form,#gen label{margin:14px 0}.entry{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1.4fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}@media(max-width:650px){.entry{grid-template-columns:1fr 1fr}form{display:grid;gap:6px}} dialog{max-width:min(92vw,450px);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233688}#notice{color:var(--accent)}.entry button{font-size:14px} </style>
-<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.3.0 · 시험판</small>
-<h1>Lěl le Lěnn</h1>에라뉴어 입력형을 통속어와 전례어의 표기와 발음으로 바꿉니다.</header>
+[hidden]{display:none!important}#tabs{margin:0 0 18px}#tabs button{background:var(--surface);color:var(--fg)}#tabs [aria-pressed=true]{background:var(--fg);color:var(--surface)}input:not([type=checkbox]){max-width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:inherit;font:inherit}form,#gen label{margin:14px 0}.entry{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1.4fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}@media(max-width:650px){.entry{grid-template-columns:1fr 1fr}form{display:grid;gap:6px}} dialog{max-width:min(92vw,450px);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#10233688}#notice{color:var(--accent)}.entry button{font-size:14px} table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px}td:first-child,th:first-child{text-align:left}details{margin:14px 0}summary{cursor:pointer;color:var(--accent)}#ranges input{width:86px;margin:3px}.guide{padding:12px;background:var(--surface);border-radius:8px}</style>
+<header><small>LǍUP LE LĚNN　 /　섬 언어 변환기　·　v0.4.0 · 시험판</small>
+<h1>Lěl le Lěnn</h1>에라뉴어 입력형을 통속어와 전례어의 표기와 발음으로 바꿉니다.</header><details class="guide"><summary>지원 기호와 입력법 · 에라뉴어 / 통속어 / 전례어</summary>
+<p>입력 모음 a e i o u y · 자음 p t k c s v r l · 비음형 m n ŋ ž z. 대문자도 읽습니다. IPA와 변환된 철자는 검색에 사용하세요.</p>
+<p>@는 단어 앞에서 p t k c s를 각각 m n ŋ ž z로 바꿉니다. ž는 [d͡ʒ], z는 [ʒ]입니다. le-는 소유 접어이며 뒤에 @를 붙일 수 있습니다. 다른 접어 연쇄와 본토 전용 기호는 지원하지 않습니다.</p>
+<p>통속어 ǎ ě ǔ ǒ = ja jɛ ju jʌ · o = ʌ · e = ɛ · ua = wa · oo = ɔː · au = oː · c = t͡s. 전례어 ou = u · u = y · ts = t͡s · dj = d͡ʒ · j = ʒ · ch = ʃ.</p>
+<p>IPA에서 ː는 길이, ◌̃는 비음화, ◌̯는 비음절성, ə는 약화 모음입니다. 단어장과 후보 검색은 입력형·뜻·표기·IPA의 일부를 그대로 찾습니다.</p></details>
 <nav id="tabs"><button data-tab="common">변환기</button><button data-tab="book">단어장</button><button data-tab="gen">단어 생성</button></nav><div id="notice" role="status"></div>
 <dialog id="dialog"><h2>GitHub에 단어 추가</h2><strong id="item"></strong><p>공개 저장소 <a href="https://github.com/L-up-le-Lenn/L-l/blob/main/words.json" target="_blank" rel="noopener">L-up-le-Lenn/L-l · words.json</a>의 main에 이 항목을 커밋합니다.</p><label>이 저장소에만 Contents 쓰기 권한이 있는 GitHub 토큰<br><input type="password" id="key" autocomplete="off"></label><p>토큰은 이번 요청에만 사용합니다.</p><p role="status" id="err"></p><button id="send">저장</button> <button id="cancel">취소</button></dialog>
 <section id="book" hidden><h2>단어장</h2><p>본토 eutche에서 추린 에라뉴어 계승 후보입니다. 단어를 누르면 변환기로 보냅니다. 직접 추가한 항목은 개인 목록에 저장됩니다. GitHub에 추가를 누르면 공유 단어장에 등록할 수 있습니다.</p>
@@ -64,10 +68,16 @@ a{color:var(--accent)}@media(max-width:760px){main{grid-template-columns:1fr}sec
 <form id="add"><input id="root" placeholder="에라뉴어 원형" required pattern="@?[aeiouyptkcslvrnzžmŋ]+"><input id="meaning" placeholder="뜻" required><button>개인 목록에 추가</button></form>
 <p id="count"></p><div id="rows"></div><button id="more">더 보기</button></section>
 <section hidden id="gen"><h2>단어 생성</h2><p>에라뉴어 어근 후보를 만들어 두 말의 결과를 비교합니다. 개인 목록에 담거나 GitHub에 바로 추가할 수 있습니다.</p>
-<input id="sense" placeholder="뜻" aria-label="후보의 뜻"><select id="len" aria-label="음절 수"><option value="2">2음절</option><option value="3">3음절</option><option value="1">1음절</option></select>
+<details open><summary>필요 단어 · 본토 요청 목록 중 미등록 뜻</summary><nav id="needs"></nav></details><br><input id="sense" placeholder="뜻" aria-label="후보의 뜻"><select id="len" aria-label="음절 수"><option value="2">2음절</option><option value="3">3음절</option><option value="1">1음절</option></select>
 <label><input type="checkbox" checked id="same">두 말에서 기존 단어와 발음이 같은 후보 제외</label>
 <label><input type="checkbox" id="near">한 음소 차이도 제외</label>
-<button id="make">후보 생성</button><p id="msg"></p><div id="results"></div></section>
+<select id="amount" aria-label="생성 수"><option value="10">10개</option><option value="25">25개</option><option value="50">50개</option></select> <button id="make">후보 생성</button>
+<article><h2>목표치 비교</h2><small id="sample"></small><div style="overflow:auto"><table><thead><tr><th>지표</th><th>목표</th><th>단어장</th><th>생성</th><th>보관</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<small>앞 7개는 전례어 어휘 설계 목표입니다. 팽폴 실측값과 구분합니다. ↑ 초과 · ↓ 미달 · ✓ 범위 안 · — 표본 없음. 입력 항목마다 한 번씩 세며 음절은 모음핵으로 추정합니다. 용언 차용어는 빠져 있습니다.</small>
+<details><summary>목표치 수정 · 하한과 상한</summary><form id="adjust"><div id="ranges"></div><button>적용</button> <button type="button" id="restore">기본값 복원</button></form></details></article>
+<article><h2>후보 단어 목록</h2><input id="filter" type="search" placeholder="원형 · 뜻 · 표기 · IPA"><p>원형 / 뜻 / 통속어 / 전례어 순입니다. 보관한 후보는 이 브라우저에 남으며 단어장에 등록되지 않습니다.</p>
+<details open><summary>보관 후보 <span id="pinnedN"></span></summary><div id="pinned"></div></details>
+<h2>생성 후보 <span id="resultsN"></span></h2><p id="msg">위에서 후보 생성을 누르세요.</p><div id="results"></div></article></section>
 <main><section>
 <label for="src"><b>에라뉴어</b></label>
 <textarea id="src" spellcheck="false" placeholder="단어나 문장을 입력하세요"></textarea>
@@ -104,7 +114,7 @@ function convert(raw){
  let x=raw.toLowerCase(),log=[],name=x==='le-@ekate',prefix=''
  if(x.startsWith('le-')){prefix='le ';x=x.slice(3)}
  if(!/^@?[aeiouyptkcslvrnzžmŋ]+$/.test(x)||!/[aeiouy]/.test(x))return [raw,raw,'지원하지 않는 입력']
- const step=(label,y)=>{if(x!==y)log.push(label+'   '+y);x=y}
+ const step=(label,y)=>{if(x!==y)log.push(label+'   '+y.replaceAll('U','u̯').replaceAll('D','d'));x=y}
  if(x.startsWith('@'))step('비음형',x.slice(1).replace(/[ptkcs]/g,c=>({p:'m',t:'n',k:'ŋ',c:'ž',s:'z'})[c]).replace(prefix?/^$/:/^ŋ/,''))
  if(prefix&&/^[aeiouy]/.test(x)){step('접어 축약','l'+x);prefix=''}
  step('자음군 동화',x.replace(/s([ptkcvlr])/g,'$1$1').replace(/([ptkcvlr])s/g,'$1$1'))
@@ -190,7 +200,7 @@ function switchTab(t){
  mode=t;$('book').hidden=t!=='book';$('gen').hidden=t!=='gen'
  document.querySelector('main').hidden=['book','gen'].includes(t)
  for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===t)
- if(t==='book')drawBook();else render()
+ if(t==='book')drawBook();else if(t==='gen'){needList();candidates()}else render()
 }
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>switchTab(b.dataset.tab)
 function record([word,meaning]){
@@ -238,21 +248,117 @@ $('make').onclick=()=>{
  p.replaceChildren()
  const phon=w=>[convert(w)[1],ritual(w)[1]].map(v=>v.replaceAll('t͡s','c').replaceAll('d͡ʒ','ž').normalize('NFC'))
  function remember(w,v){seen.add(w);v.forEach((s,i)=>sounds[i].add(s))}
- for(const [w] of [...base,...own])remember(w,phon(w))
+ pool=[];$('filter').value=''
+ for(const [w] of [...base,...own,...pins])remember(w,phon(w))
  const pick=s=>s[Math.floor(Math.random()*s.length)]
  let n=0
- for(let k=0;k<1500&&n<10;k++){
+ for(let k=0;k<3000&&n<Number($('amount').value);k++){
  let w=''
- for(let i=0;i<Number($('len').value);i++)w+=(!i&&Math.random()<.25?'':pick('ptkcsvlr'))+pick('aeiouy')
+ for(let i=0;i<Number($('len').value);i++){
+ const onset=!i&&Math.random()<.25?'':pick('ptkcsvlr')
+ w+=onset+pick('aeiouy')
+ if(!i&&Number($('len').value)>1&&/^[ptkv]$/.test(onset)&&Math.random()<.35)w+=pick('rl')
+ }
  if(Math.random()<.4)w+=pick('lr')
- if(seen.has(w))continue
+ if(seen.has(w)||/[rl][rl]/.test(w))continue
  const v=phon(w)
  if(v.some((s,i)=>($('same').checked&&sounds[i].has(s))||($('near').checked&&[...sounds[i]].some(a=>closeSound(a,s)))))continue
  remember(w,v);n++
- row(p,record([w,m]),'개인 목록',e=>{if(add(w,m||prompt('뜻을 입력하세요')||'')){e.target.disabled=true;e.target.textContent='저장됨'}})
+ pool.push([w,m])
  }
- $('msg').textContent=n+'개 · 원형 / 뜻 / 통속어 / 전례어'
+ $('msg').textContent=n?'':'조건에 맞는 후보가 없습니다.';candidates()
 }
+
+let pool=[],pins=[]
+try{pins=JSON.parse(localStorage.getItem('lel.pins')||'[]')}catch{}
+const criteria=['평균 음절','단음절 %','자음 끝 %','복합 초성 %','비모음 포함 %','자음 중 r %','모음 중 y ø œ %','통속어 j 결합 %']
+const defaults=[[2.1,2.5],[12,22],[73,82],[18,25],[22,32],[12,17],[5,9],[0,30]]
+let targets=defaults
+try{targets=JSON.parse(localStorage.getItem('lel.targets'))||defaults}catch{}
+function measure(list){
+ let mono=0,last=0,cluster=0,nasal=0,r=0,c=0,y=0,v=0,j=0,total=0
+ for(const [w] of list){
+ const a=convert(w)[1],b=ritual(w)[1].replaceAll('t͡s','C').replaceAll('d͡ʒ','Z').normalize('NFD')
+ const count=(s,re)=>(s.match(re)||[]).length
+ const vowel=/[aeiouyɛœøʌɔæə]/g
+ const clean=b.replace(/[̃ː\s']/g,'')
+ const k=count(clean,vowel);v+=k;c+=clean.length-k
+ mono+=k===1;last+=/[^aeiouyɛœøʌɔæə]$/.test(clean)
+ cluster+=/^[^aeiouyɛœøʌɔæə]{2}/.test(clean)
+ nasal+=b.includes('̃');r+=count(clean,/r/g);y+=count(clean,/[yøœ]/g)
+ j+=count(a,/j(?=[aeiouyɛœøʌɔæə])/g);total+=count(a.replaceAll('u̯',''),vowel)
+ }
+ const n=list.length
+ return [v/n,100*mono/n,100*last/n,100*cluster/n,100*nasal/n,100*r/c,100*y/v,100*j/total]
+}
+function stats(){
+ const groups=[[...base,...own],pool,pins]
+ const values=groups.map(measure)
+ $('metrics').replaceChildren()
+ criteria.forEach((title,i)=>{
+ const tr=document.createElement('tr')
+ const cell=x=>{let td=document.createElement('td');td.textContent=x;tr.append(td);return td}
+ cell(title);const [a,b]=targets[i];cell(a+'–'+b)
+ for(const arr of values){
+ const x=arr[i],t=cell(Number.isFinite(x)?x.toFixed(i?1:2)+(x<a?' ↓':x>b?' ↑':' ✓'):'—')
+ if(x>=a&&x<=b)t.style.color='var(--accent)'
+ }
+ $('metrics').append(tr)
+ })
+ $('sample').textContent='표본 수　'+groups.map((g,i)=>['단어장','생성','보관'][i]+' '+g.length).join(' · ')
+}
+function editTargets(){
+ $('ranges').replaceChildren()
+ targets.forEach(([a,b],i)=>{
+ let l=document.createElement('label');l.textContent=criteria[i]+' '
+ for(const x of [a,b]){
+ let inp=document.createElement('input');inp.type='number';inp.step='0.1';inp.required=true;inp.min=0;inp.max=100;inp.value=x;l.append(inp)
+ }
+ $('ranges').append(l)
+ })
+}
+$('adjust').onsubmit=e=>{
+ e.preventDefault()
+ const x=Array.from($('ranges').querySelectorAll('label'),l=>Array.from(l.querySelectorAll('input'),i=>Number(i.value)))
+ if(x.some(([a,b])=>a>b))return alert('하한은 상한 이하여야 합니다.')
+ targets=x;stats();localStorage.setItem('lel.targets',JSON.stringify(x))
+}
+$('restore').onclick=()=>{targets=defaults;editTargets();stats();localStorage.removeItem('lel.targets')}
+function candidates(){
+ $('results').replaceChildren();$('pinned').replaceChildren()
+ const q=$('filter').value.trim().toLowerCase()
+ for(const [list,id] of [[pool,'results'],[pins,'pinned']]){
+ let count=0
+ for(const [w,m] of list){
+ const f=record([w,m]);if(!f.join(' ').toLowerCase().includes(q))continue
+ count++
+ const p=$(id)
+ row(p,f,'개인 목록',e=>{if(add(w,m||prompt('뜻')||'')){e.target.disabled=true;e.target.textContent='저장됨';stats()}})
+ const btn=document.createElement('button'),saved=pins.some(x=>x[0]===w)
+ btn.textContent=list===pins?'보관 해제':saved?'보관됨':'보관'
+ btn.disabled=list===pool&&saved
+ btn.onclick=()=>{
+ if(list===pins)pins=pins.filter(x=>x[0]!==w)
+ else pins.unshift([w,m||$('sense').value.trim()])
+ candidates();localStorage.setItem('lel.pins',JSON.stringify(pins))
+ }
+ p.lastChild.append(btn)
+ }
+ $(id+'N').textContent=count+' / '+list.length
+ }
+ stats()
+}
+$('filter').oninput=candidates
+function needList(){
+ const used=new Set([...base,...own].flatMap(x=>x[1].split(/[,·]/).map(s=>s.trim())))
+ $('needs').replaceChildren()
+ for(const m of ["법","사회","경제","문화","환경","기술","공업","가볍다","마력","에너지","금속","화학","상설","의장","내부","건강","가르치다","돈","통신"]){
+ if(used.has(m))continue
+ const b=document.createElement('button');b.textContent=m;b.onclick=()=>{$('sense').value=m;$('sense').focus()};$('needs').append(b)
+ }
+}
+editTargets()
+
 const api='https://api.github.com/repos/L-up-le-Lenn/L-l/contents/words.json'
 function valid(rows){return Array.isArray(rows)&&rows.every(r=>Array.isArray(r)&&r.length===2&&r.every(x=>typeof x==='string'))}
 function publishButton(parent,w){
@@ -284,7 +390,7 @@ async function publish(w){
  }
  base=list;save(own.filter(x=>x[0]!==w[0]||x[1]!==w[1]))
  $('dialog').close();$('notice').textContent=w[0]+(duplicate?' · 이미 등록된 항목입니다.':' · GitHub에 저장했습니다.')
- if(mode==='book')drawBook()
+ if(mode==='book')drawBook();else if(mode==='gen'){needList();candidates()}
  }catch(e){$('err').textContent=e.message}
  finally{$('send').disabled=false;$('cancel').disabled=false}
 }
@@ -298,7 +404,7 @@ fetch(api+'?ref=main',{cache:'no-store'}).then(async r=>{
  const rows=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
  if(!valid(rows))throw Error()
  if(base===initial)base=rows
- if(mode==='book')drawBook()
+ if(mode==='book')drawBook();else if(mode==='gen'){needList();candidates()}
 }).catch(()=>{if(base===initial)$('notice').textContent='GitHub 조회 실패 · 내장 단어장으로 표시합니다.'})
 
 switchTab('common')
