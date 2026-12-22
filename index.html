@@ -392,6 +392,9 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 .site-ver { font-weight: 400; opacity: .7; letter-spacing: 0; }
 .marker-keys { display: flex; flex-wrap: wrap; gap: 4px; }
 .marker-keys button { min-width: 36px; min-height: 34px; font-family: var(--font-code); font-size: 0.95rem; }
+.note-mark { display: flex; gap: 6px; align-items: baseline; margin: 0; color: var(--muted); font-size: 0.8rem; }
+.note-mark > b { flex: none; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-size: 0.72rem; line-height: 1; }
+.note-mark .lang { font-family: var(--font-lang); color: var(--fg); font-weight: 400; }
 .pin-btn { min-width: 36px; }
 .pin-btn[aria-pressed="true"] { color: var(--accent); }
 .lang-h { font-size: 0.95rem; margin: 0; }
@@ -404,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.7.1</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.7.2</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -608,6 +611,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
         <div class="result">
           <div class="row"><span class="label">표기</span><button type="button" data-copy="outMain">복사</button></div>
           <p class="out main" id="outMain"></p>
+          <p class="note-mark" id="lennNote" hidden><b aria-hidden="true">!</b><span><code>le-@ekate</code>가 고유명사일 때는 한 단어로 굳은 <b class="lang">Lěnn</b> [ljɛːn]으로 씁니다. 변환기는 일반 구로 보고 <b class="lang">l'ěnn</b>으로 적습니다.</span></p>
         </div>
         <div class="result">
           <div class="row"><span class="label">발음</span><button type="button" data-copy="outIpa">복사</button></div>
@@ -731,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.7.1. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.7.2. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯], ɴ은 ⟨nn⟩으로 적는 어말 n",
@@ -1455,6 +1459,8 @@ function renderOutput() {
   var wrapIpa = function (s) { return s.trim() ? "[" + s.trim() + "]" : ""; };
   $("outMain").textContent = res.spell.trim() ? res.spell : "";
   $("outIpa").textContent = wrapIpa(res.ipa);
+  /* 고유명사 Lěnn은 일반 구 le-@ekate와 입력이 같아 구별할 수 없으므로 안내만 붙임 */
+  $("lennNote").hidden = !res.items.some(function (it) { return it.word && /^(?:le-|l')@ekate$/i.test(it.raw); });
   $("outKo").textContent = res.ko;
   $("outRite").textContent = res.rspell.trim() ? res.rspell : "";
   $("outRiteIpa").textContent = wrapIpa(res.ripa);
