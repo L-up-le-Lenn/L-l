@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.7.2</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.8.0</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -490,7 +490,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
           <button type="button" id="statReset">목표치 기본값으로</button>
         </div>
         <h3 class="stat-h">목표치 비교</h3>
-        <p class="hint">앞의 7개는 전례어의 어휘 설계 목표이고, 팽폴 지역의 실측값이 아닙니다. 하한과 상한은 고칠 수 있고 이 기기에 저장됩니다. 단어마다 한 번씩 세며, 용언 차용어는 아직 들어 있지 않습니다.</p>
+        <p class="hint">앞의 7개는 전례어의 목표이며, 브르타뉴어 공공사무국 음성사전(표준 발음, 한 단어 항목 7,232개)의 실측값이 범위 안에 듭니다. 통속어 j는 섬 언어의 설계 목표입니다. 하한과 상한은 고칠 수 있고 이 기기에 저장됩니다. 단어마다 한 번씩 세며, 용언 차용어는 아직 들어 있지 않습니다.</p>
         <div id="statGoal"></div>
         <h3 class="stat-h">음소별 빈도 (발음 기준)</h3>
         <div id="statPhon"></div>
@@ -657,7 +657,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
         <div class="tabs" role="tablist" id="tabs">
           <button class="tab" role="tab" type="button" data-key="cats" aria-selected="true">범주</button>
           <button class="tab" role="tab" type="button" data-key="n1" aria-selected="false">비음형</button>
-          <button class="tab" role="tab" type="button" data-key="n2" aria-selected="false">공통 동화</button>
+          <button class="tab" role="tab" type="button" data-key="n2" aria-selected="false">공통 변화</button>
           <button class="tab" role="tab" type="button" data-key="v1" aria-selected="false">통속어 음운</button>
           <button class="tab" role="tab" type="button" data-key="v2" aria-selected="false">통속어 표기</button>
           <button class="tab" role="tab" type="button" data-key="v3" aria-selected="false">통속어 발음</button>
@@ -706,7 +706,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
             <p>예외는 여러 개 둘 수 있습니다(<code>대상/결과/환경/예외1/예외2</code>). 줄 끝에 <code> ↻</code>를 붙이면 더 바뀌지 않을 때까지 그 규칙을 되풀이합니다.</p>
             <p>대상을 비우면 삽입, 결과를 비우면 삭제입니다. <code>;</code>로 시작하는 줄은 주석입니다.</p>
             <p>규칙은 단어마다 따로, 위에서 아래로 적용되며, 한 규칙은 단어 안의 모든 자리에 한꺼번에 적용됩니다.</p>
-            <p>전례어 독송 단계에서는 음절 경계 <code>.</code>와 강세 <code>ˈ</code>가 미리 표시됩니다. 음절은 <code>{허용초성}</code>으로 나누고 강세는 어근 끝에서 둘째 음절에 둡니다. 접두사와 접어는 강세가 없으며, 통속어에서는 장음과 모음 앞의 j를 잃고 wa가 a로 줄어듭니다.</p>
+            <p>전례어 독송 단계에서는 음절 경계 <code>.</code>, 강세 <code>ˈ</code>, 길이 <code>ː</code>가 미리 표시됩니다. 음절은 <code>{허용초성}</code>으로 나누고 강세는 어근 끝에서 둘째 음절에 둡니다. 접두사와 접어는 강세가 없으며, 통속어에서는 장음과 모음 앞의 j를 잃고 wa가 a로 줄어듭니다.</p>
             <p>고친 규칙은 이 브라우저에만 저장됩니다. 다른 기기로 옮기거나 백업하려면 "프로젝트 저장"으로 규칙과 단어장을 한 파일에 담아 두세요. "프로젝트 불러오기"는 규칙을 바꾸고, 단어는 새 단어와 내용이 다른 단어만 확인한 뒤 합칩니다.</p>
             <p>"규칙 변경 비교"는 기본 규칙이나 저장한 기준점과 비교해 표기나 발음이 바뀐 단어, 새로 같은 발음이 된 단어를 보여 줍니다.</p>
           </div>
@@ -714,8 +714,8 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
         <details>
           <summary>전례어 안내</summary>
           <div class="help">
-            <p>계승어의 휴지형을 어휘마다 표시합니다. 용언에서 빌린 말의 비모음, 어절 사이의 연음, 문법과 어순은 다루지 않습니다.</p>
-            <p>모음 연속은 각각 한 음절로 읽습니다. 모음 사이에서는 허용된 초성군을 다음 음절로 보내고 나머지 두 자음은 나눕니다. 말끝에 허용되지 않는 자음군이 생기면 약모음을 남깁니다. vr과 어말 v는 섬의 설계값이며 팽폴 지역에서 확인한 규칙이 아닙니다.</p>
+            <p>계승어의 휴지형을 어휘마다 표시합니다. 전례어는 통속어의 모음 파괴가 끝난 직후에 갈라졌으므로 "공통 변화" 뒤의 형태에서 출발합니다. 용언에서 빌린 말, 어절 사이의 연음, 문법과 어순은 다루지 않습니다. 표기는 통합 정서법을 따른 잠정안입니다.</p>
+            <p>모음 연속은 각각 한 음절로 읽습니다. 강세 모음은 유성 장애음·h·n·l·r 하나 앞에서 길고, 그 밖의 자음 앞에서는 짧으며 자음이 깁니다. 말끝의 유성 장애음은 끊어 읽을 때 무성음이 됩니다. 이 길이와 무성음화는 플루그레스캉 방언의 기술(Jackson 1961)을 따랐습니다.</p>
             <p>자료: <a href="https://github.com/Lie-l-Eclea/lie/blob/main/Language/Island.md">설정집</a> · <a href="https://arbres.iker.cnrs.fr/index.php?title=Syllabe">브르타뉴어 음절</a> · <a href="https://github.com/Ofis-publik-ar-brezhoneg/phonetic-breton-corpus">브르타뉴어 음성사전</a></p>
           </div>
         </details>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.7.2. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.8.0. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯], ɴ은 ⟨nn⟩으로 적는 어말 n",
@@ -748,9 +748,15 @@ cats: [
 "Q=aɛuʌ",
 "{구강}=a æ ɛ u ʌ o ɔ",
 "{비모음}=ã æ̃ ɛ̃ ũ ʌ̃ õ ɔ̃",
+"; 전례어의 모음. {례구강}과 {례비음}은 같은 순번끼리 짝",
+"{례모음}=a e i o u y œ ʌ ɛ ã ẽ ĩ õ ũ ỹ œ̃",
+"{례구강}=a ʌ e ɛ i o u y œ",
+"{례비음}=ã ã ẽ ẽ ĩ õ ũ ỹ œ̃",
+"; 전례어 규칙 안에서 쓰는 글자: ç 긴 s, θ 긴 t에서 온 마찰음, ṁ ṅ 긴 m n",
+"{례자음}=p b t d k g f v z ʒ ç ʃ h χ θ m n ṁ ṅ l r ʎ ɲ",
 "; 전례어의 음절 구조. 음절 나누기와 검사도 이 두 줄을 씀",
-"{허용초성}=pr pl tr kr kl vr",
-"{허용종성}=kr pl rn rl rs st sk str mpl"
+"{허용초성}=pr pl br bl fr fl vr vl tr dr kr kl gr gl hr hl krw grw pw bw mw tw dw nw lw rw zw kw gw hw st sp sk bj dj gj lj mj nj pj rj tj kj vj zj",
+"{허용종성}=lχ rχ rn"
 ].join("\n"),
 
 n1: [
@@ -767,12 +773,10 @@ n1: [
 ].join("\n"),
 
 n2: [
-"; 두 말의 공통 변화. 자음군의 s가 이웃 자음과 같아짐 (rasti → ratti)",
+"; 전례어가 갈라지기 전까지 두 말이 함께 거친 변화",
+"; 0. 자음군의 s가 이웃 자음과 같아짐 (rasti → ratti)",
 "s/p/_p", "s/t/_t", "s/k/_k", "s/c/_c", "s/v/_v", "s/l/_l", "s/r/_r",
-"s/p/p_", "s/t/t_", "s/k/k_", "s/c/c_", "s/v/v_", "s/l/l_", "s/r/r_"
-].join("\n"),
-
-v1: [
+"s/p/p_", "s/t/t_", "s/k/k_", "s/c/c_", "s/v/v_", "s/l/l_", "s/r/r_",
 "; 1. 어말의 비음·유음 밖의 자음 뒤에 i 삽입 (rus → rusi)",
 "/i/[ptkcsvžz]_#",
 "; 2. 유음: 음위전환(kapra → karpa), 장자음화(levre → levve), 자음 앞과 어말의 r은 ŭ, 나머지는 d",
@@ -793,7 +797,10 @@ v1: [
 "i/ja/_",
 "e/jɛː/_/V…_",
 "e/jɛ/_",
-"y/ju/_",
+"y/ju/_"
+].join("\n"),
+
+v1: [
 "; 4. 단독 s는 어두의 i·e 앞에서 c, 나머지는 t",
 "s/c/#_j[ɛa]",
 "s/t/_",
@@ -859,55 +866,175 @@ v3: [
 ].join("\n"),
 
 l1: [
-"; 1. ŋ은 k·g 앞에서만. 그 밖에서는 n",
-"ŋ/n/_/_[kg]",
-"n/ŋ/_[kg]",
-"; 2. 유음 이동: 새 어두 자음군이 {허용초성}일 때만 (tarta → trata)",
-"[ptkv]Vr/[ptkv]rV/#_C/#_r",
-"[pk]Vl/[pk]lV/#_C/#_l",
-"; 3. 어말 -vre → -ver",
-"vre/ver/_#",
-"; 4. 어말 약모음 탈락. 남는 종성이 {허용종성}이 아니면 모음을 지킴",
-"C²V/C/V_#",
-"V//VC_#",
-"V//V{허용종성}_#",
-"C²/C/V…V_#"
+"; 갈라진 뒤의 전례어 변화 (공통 변화 뒤의 형태에서 출발)",
+"; 1. 활음과 모음의 합침",
+"jaːj/ej/_",
+"jaːŭ/iŭ/_",
+"jɛːŭ/eŭ/_",
+"jaŭ/iŭ/_",
+"jɛŭ/eŭ/_",
+"juŭ/y/_",
+"waŭ/u/_",
+"jaː/ja/#_",
+"jɛː/e/#_",
+"jaː/e/_",
+"jɛː/i/_",
+"ju/i/{례모음}…[ptkcsvlmnŋžzd]_",
+"ju/i/jɛ…_",
+"ju/i/ja…_",
+"ju/y/_",
+"[aʌ]ŭ/o/_",
+"ɛŭ/œ/_",
+"[ei]ŭ/[œy]/_[ptkcsvlmnŋžzd]",
+"ŭ/w/_",
+"; 2. 첫소리",
+"s/h/#_",
+"c/ç/#_",
+"ww/w/_",
+"d/r/#_",
+"w/gw/#_a",
+"v/gw/#_[ie]",
+"; 2b. 비음형 마찰음의 비음성이 뒤 모음에 남음",
+"j//[žz]_",
+"{례구강}/{례비음}/[žz]_",
+"{례구강}/{례비음}/[žz]w_",
+"{례구강}/{례비음}/_z",
+"; 3. 가운뎃소리 사슬",
+"l/r/l…{례모음}(ː)_/l_",
+"s/r/{례모음}_{례모음}",
+"s/r/{례모음}_[jw]/_ja",
+"p²/f/_",
+"t²/θ/_",
+"k²/χ/_",
+"v²/f/_",
+"c²/ç/_",
+"c/ç/_",
+"ž²/z/_",
+"ž/z/_",
+"z²/ʃ/_",
+"z/ʒ/_/#_",
+"s²/ç/_",
+"l[ptk]/l[fθχ]/_",
+"d/r/{례모음}_{례모음}",
+"d/r/{례모음}_[jw]",
+"d/r/{례모음}l_",
+"[ptks]/[bdgz]/{례모음}_{례모음}",
+"[ptks]/[bdgz]/{례모음}_[jwl]",
+"ŋ/n/_[mnlvrdbg]",
+"ŋ/n/[mnlvrdbg]_",
+"l/r/_[fθχvzʒmnbdg]/_[mn]#",
+"l/r/[bdgvʃfθχ]_",
+"l/r/_n",
+"n/r/[kgtdpb]_",
+"lç/rç/_",
+"ʒ/z/_[mnlrvbdg]",
+"ʌ/o/_[bgvfχmṁ]/w_/[hl]_v",
+"v/w/[aʌ]_[ei]",
+"y/u/[pbkgvmfṁw]_",
+"m²/ṁ/_",
+"n²/ṅ/_",
+"{례구강}m/{례비음}v/_{례모음}",
+"{례구강}m/{례비음}v/_[jw]",
+"{례구강}ŋ/{례비음}/_{례모음}",
+"{례구강}ŋ/{례비음}/_[jw]",
+"ŋ/n/_",
+"; 4. 구개음화",
+"[zçln]j/[ʒʃʎɲ]/_a",
+"j//{례자음}_[aɛ]",
+"lʎ/ʎ/_",
+"nɲ/ɲ/_",
+"w//{례자음}_a/#_/#[ptkhdmnlgsçzθr]_",
+"; 5. 끝모음 탈락",
+"{례모음}//{례모음}…{례모음}{례자음}_#",
+"{례모음}//{례모음}[bdgvzʒʃhmnṁṅlrʎɲ]_#",
+"{례모음}//{례모음}r[χn]_#",
+"[aʌɛ]//{례모음}j_#",
+"[aʌɛ]//{례모음}{례모음}_#",
+"[aʌɛ]//{례모음}…{례모음}_#",
+"; 6. 강세 앞 약모음 탈락",
+"{례모음}//[ptkbdgfvh]_r{례모음}{례자음}#",
+"{례모음}//[ptkbdgfvh]_r{례모음}#",
+"{례모음}//[pkbgfvh]_l{례모음}{례자음}#",
+"{례모음}//[pkbgfvh]_l{례모음}#",
+"{례모음}//#[ptkbdgfvh]_r{례모음}…{례모음}",
+"{례모음}//#[pkbgfvh]_l{례모음}…{례모음}",
+"{례모음}//#ç_[bdg]{례모음}…{례모음}",
+"çb/çp/#_",
+"çd/çt/#_",
+"çg/çk/#_",
+"; 7. 유음 이동",
+"[ptkfbgvd]{례모음}r/[ptkfbgvd]r{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"kw{례모음}r/krw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"gw{례모음}r/grw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"; 8. 같은 모음의 축약",
+"ʌ/a/_",
+"ɛ/e/_",
+"aa/a/_",
+"ee/e/_",
+"ii/i/_",
+"yy/y/_",
+"oo/o/_",
+"; 9. 비음 앞 모음의 비음화",
+"{례구강}/{례비음}/_[mnɲṁṅ]",
+"{례구강}/{례비음}/#h_",
+"n/r/{례비음}_{례모음}",
+"ʎ/l/[pbtdkgfvzʒçʃhχθmnlr]_",
+"ɲ/n/[pbtdkgfvzʒçʃhχθmnlr]_",
+"ʒ/z/_[nlm]",
+"j//[pbtdkgfvzʒçʃhχθmnlr]_",
+"w//v_",
+"; 10. 안에서 쓴 글자 정리",
+"θ/z/_",
+"ç/s/_",
+"ṁ/m/_"
 ].join("\n"),
 
 l2: [
-"; 전례어 음운형 → 표기",
-"z/ʃ/_#",
+"; 전례어 음운형 → 표기 (통합 정서법을 따른 잠정 표기)",
+"; n·m 앞과 어두 h 뒤의 비모음은 예측되므로 적지 않음",
+"{례비음}/{례구강}/_[mnṅɲ]",
+"{례비음}/{례구강}/#h_",
+"/ñ/{례비음}_",
+"{례비음}/{례구강}/_",
+"; 모음과 활음",
+"ʌ/a/_",
+"ɛ/e/_",
 "u/ou/_",
 "y/u/_",
-"c/ts/_",
-"ž/dj/_",
-"z/j/_",
-"ʃ/ch/_"
+"œ/eu/_",
+"j/y/#_",
+"j/y/[aeiou]_[aeiou]",
+"j/i/_",
+"; 자음",
+"ʒ/j/_",
+"ʃ/ch/_",
+"χ/c'h/_",
+"ʎ/lh/_",
+"ɲ/gn/_",
+"ṅ/nn/_",
+"wa/oa/[pbtdmnlrzv]_"
 ].join("\n"),
 
 l3: [
-"; 전례어 음운형 → 독송. 음절 경계(.)와 강세(ˈ)는 미리 표시됨. 강세는 어근 끝에서 둘째 음절",
+"; 전례어 음운형 → 독송. 음절 경계(.), 강세(ˈ), 길이(ː)는 미리 표시됨",
 "; 휴지 앞 무성화",
-"ž/t͡ʃ/_#",
-"z/ʃ/_#",
-"c/t͡s/_",
-"ž/d͡ʒ/_",
-"z/ʒ/_"
+"[bdgvzʒh]/[ptkfsʃχ]/_#",
+"ṅ/n/_"
 ].join("\n")
 };
 
 var HINTS = {
   cats: "모든 단계가 함께 쓰는 범주입니다. 대문자 한 글자 또는 {이름} = 글자 목록(여러 글자 구성원은 띄어 씀). {허용초성}과 {허용종성}은 전례어의 음절 나누기와 검사에도 쓰입니다.",
   n1: "에라뉴어 입력에서 @ 오른쪽을 비음형으로 바꿉니다. 단어 전체에 한 번 적용됩니다.",
-  n2: "통속어와 전례어가 함께 거치는 변화입니다. 접두사와 어근에 각각 적용됩니다.",
-  v1: "공통 동화를 거친 형태 → 통속어 음운형. 표기와 발음은 이 형태에서 만듭니다.",
+  n2: "전례어가 갈라지기 전까지 두 말이 함께 거친 변화입니다. 접두사와 어근에 각각 적용됩니다.",
+  v1: "공통 변화를 거친 형태 → 통속어 음운형. 표기와 발음은 이 형태에서 만듭니다.",
   v2: "통속어 음운형 → 표기.",
   v3: "통속어 음운형 → 발음 기호.",
-  l1: "공통 동화를 거친 형태 → 전례어 음운형. 표기와 독송은 이 형태에서 만듭니다.",
+  l1: "공통 변화를 거친 형태 → 전례어 음운형. 표기와 독송은 이 형태에서 만듭니다.",
   l2: "전례어 음운형 → 표기.",
-  l3: "전례어 음운형 → 독송. 음절 경계와 강세는 이 규칙 전에 자동으로 붙습니다."
+  l3: "전례어 음운형 → 독송. 음절 경계와 강세, 길이는 이 규칙 전에 자동으로 붙습니다."
 };
-var TAB_NAMES = { cats: "범주", n1: "비음형", n2: "공통 동화", v1: "통속어 음운", v2: "통속어 표기", v3: "통속어 발음", l1: "전례어 음운", l2: "전례어 표기", l3: "전례어 독송" };
+var TAB_NAMES = { cats: "범주", n1: "비음형", n2: "공통 변화", v1: "통속어 음운", v2: "통속어 표기", v3: "통속어 발음", l1: "전례어 음운", l2: "전례어 표기", l3: "전례어 독송" };
 function hashStr(s) { var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
 /* 기본 규칙이 바뀌면 저장 키도 바뀌어, 예전 기본값을 바탕으로 고친 규칙이 새 기본값을 가리지 않음 */
 var STORE_RULES = "lel-converter-rules-" + hashStr(JSON.stringify(DEFAULTS));
@@ -1107,9 +1234,9 @@ function runSet(word, rules, trace) {
 var JL = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 var JV = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
 var JT = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
-var K_ON = { p: "ㅍ", b: "ㅂ", t: "ㅌ", d: "ㄷ", k: "ㅋ", g: "ㄱ", f: "ㅍ", v: "ㅂ", s: "ㅅ", z: "ㅈ", "ʃ": "ㅅ", "ʒ": "ㅈ", m: "ㅁ", n: "ㄴ", "ɲ": "ㄴ", l: "ㄹ", "ʁ": "ㄹ", h: "ㅎ", r: "ㄹ", "ŋ": "ㅇ", "ʋ": "ㅂ", C: "ㅊ", Z: "ㅈ" };
+var K_ON = { p: "ㅍ", b: "ㅂ", t: "ㅌ", d: "ㄷ", k: "ㅋ", g: "ㄱ", f: "ㅍ", v: "ㅂ", s: "ㅅ", z: "ㅈ", "ʃ": "ㅅ", "ʒ": "ㅈ", m: "ㅁ", n: "ㄴ", "ɲ": "ㄴ", l: "ㄹ", "ʁ": "ㄹ", h: "ㅎ", r: "ㄹ", "ŋ": "ㅇ", "ʋ": "ㅂ", C: "ㅊ", Z: "ㅈ", "χ": "ㅎ", "ʎ": "ㄹ" };
 var K_V = { "ʌ": "ㅓ", "æ": "ㅐ", i: "ㅣ", e: "ㅔ", "ɛ": "ㅔ", a: "ㅏ", "ɑ": "ㅏ", o: "ㅗ", "ɔ": "ㅗ", u: "ㅜ", y: "ㅟ", "ø": "ㅚ", "œ": "ㅚ", "ə": "ㅡ" };
-var K_VN = { "ʌ": "ㅓ", "æ": "ㅐ", u: "ㅜ", "ɛ": "ㅐ", e: "ㅐ", "ɑ": "ㅏ", a: "ㅏ", "ɔ": "ㅗ", o: "ㅗ", "œ": "ㅚ", "ø": "ㅚ" };
+var K_VN = { i: "ㅣ", y: "ㅟ", "ʌ": "ㅓ", "æ": "ㅐ", u: "ㅜ", "ɛ": "ㅐ", e: "ㅐ", "ɑ": "ㅏ", a: "ㅏ", "ɔ": "ㅗ", o: "ㅗ", "œ": "ㅚ", "ø": "ㅚ" };
 var K_YV = { "ʌ": "ㅕ", "æ": "ㅒ", a: "ㅑ", "ɑ": "ㅑ", e: "ㅖ", "ɛ": "ㅖ", i: "ㅣ", o: "ㅛ", "ɔ": "ㅛ", u: "ㅠ", y: "ㅟ", "ø": "ㅚ", "œ": "ㅚ", "ə": "ㅠ" };
 var K_YVN = { "ɛ": "ㅒ", e: "ㅒ", "ɑ": "ㅑ", a: "ㅑ", "ɔ": "ㅛ", o: "ㅛ", "œ": "ㅚ", "ø": "ㅚ" };
 var K_WV = { a: "ㅘ", "ɑ": "ㅘ", e: "ㅞ", "ɛ": "ㅞ", i: "ㅟ" };
@@ -1158,14 +1285,14 @@ function toHangul(ipa) {
     }
     var on = K_ON[x.v];
     if (nx && nx.t === "V") {
-      if (x.v === "l" && i > 0 && last() && !last().coda) last().coda = "ㄹ";
-      if (x.v === "ʃ" || x.v === "ɲ") add(on, vowelOf(nx, K_YV, K_YVN), nx.nas ? "ㅇ" : "");
+      if ((x.v === "l" || x.v === "ʎ") && i > 0 && last() && !last().coda) last().coda = "ㄹ";
+      if (x.v === "ʃ" || x.v === "ɲ" || x.v === "ʎ") add(on, vowelOf(nx, K_YV, K_YVN), nx.nas ? "ㅇ" : "");
       else if (x.v === "ʒ" && nx.v === "ə" && !nx.nas) add(on, "ㅜ");
       else add(on, vowelOf(nx, K_V, K_VN), nx.nas ? "ㅇ" : "");
       i++; continue;
     }
     if (nx && nx.t === "G") {
-      if (x.v === "l" && i > 0 && last() && !last().coda) last().coda = "ㄹ";
+      if ((x.v === "l" || x.v === "ʎ") && i > 0 && last() && !last().coda) last().coda = "ㄹ";
       if (nx.v === "j") { add(on, "ㅣ"); }
       else if (nx.v === "w") { add(on, x.v === "ʃ" ? "ㅠ" : "ㅜ"); }
       else { add(on, "ㅟ"); var n2 = s[i + 2]; if (n2 && n2.t === "V" && n2.v === "i" && !n2.nas) i++; }
@@ -1175,6 +1302,7 @@ function toHangul(ipa) {
     if (x.v === "ʃ") add("ㅅ", "ㅠ");
     else if (x.v === "ʒ") add("ㅈ", "ㅜ");
     else if (x.v === "ɲ") add("ㄴ", "ㅠ");
+    else if (x.v === "ʎ") { if (last() && !last().coda) last().coda = "ㄹ"; else add("ㄹ", "ㅠ"); }
     else add(on, "ㅡ");
   }
   return syl.map(function (y) {
@@ -1233,7 +1361,7 @@ function elidesBefore(p, rest) {
 var compiled = null;
 /* 접두사와 접어(무강세형): 통속어는 길이를 잃고 모음 앞 j가 떨어지며 wa가 a로 줄어듦. 전례어는 강세만 없앰 */
 var WEAK_RULES = ["ɴ/n/_", "K²/K/_", "ː//_", "j//_[aɛuʌãũ]", "w//_[aã]"].join("\n");
-var RULE_SETS = [["n1", "비음형 규칙"], ["n2", "공통 동화 규칙"], ["v1", "통속어 음운 규칙"], ["v2", "통속어 표기 규칙"], ["v3", "통속어 발음 규칙"], ["l1", "전례어 음운 규칙"], ["l2", "전례어 표기 규칙"], ["l3", "전례어 독송 규칙"]];
+var RULE_SETS = [["n1", "비음형 규칙"], ["n2", "공통 변화 규칙"], ["v1", "통속어 음운 규칙"], ["v2", "통속어 표기 규칙"], ["v3", "통속어 발음 규칙"], ["l1", "전례어 음운 규칙"], ["l2", "전례어 표기 규칙"], ["l3", "전례어 독송 규칙"]];
 function compileFrom(st) {
   var pc = parseCats(st.cats), out = { cats: pc.cats, errors: pc.errors.slice() };
   RULE_SETS.forEach(function (p) {
@@ -1250,50 +1378,69 @@ function compileAll() { compiled = compileFrom(state); }
 function withCompiled(c, fn) { var keep = compiled; compiled = c; try { return fn(); } finally { compiled = keep; } }
 
 /* ---------- 전례어 음절과 강세 ---------- */
-/* 모음마다 한 음절. 모음 사이 자음은 {허용초성}이면 두 개, 아니면 하나를 뒤 음절로 보냄 */
+/* 모음마다 한 음절. 모음 사이 자음은 {허용초성}인 가장 긴 끝부분을, 없으면 하나를 뒤 음절로 보냄 */
+var RV = /[aeiouyœãẽĩõũỹ]\u0303?/g;
 function syllables(x) {
-  var v = [], m, re = /[aeiouy]/g, out = [], from = 0;
-  while ((m = re.exec(x))) v.push(m.index);
+  var v = [], m, out = [], from = 0;
+  RV.lastIndex = 0;
+  while ((m = RV.exec(x))) v.push([m.index, m.index + m[0].length]);
   if (!v.length) return [];
   for (var i = 1; i < v.length; i++) {
-    var part = x.slice(v[i - 1] + 1, v[i]);
-    var cut = v[i] - (compiled.on.has(part) ? 2 : part ? 1 : 0);
+    var part = x.slice(v[i - 1][1], v[i][0]), n = part.length ? 1 : 0;
+    for (var k = 2; k <= part.length; k++) if (compiled.on.has(part.slice(-k))) n = k;
+    var cut = v[i][0] - n;
     out.push(x.slice(from, cut)); from = cut;
   }
   out.push(x.slice(from));
   return out;
 }
+/* 강세는 어근 끝에서 둘째 음절.
+   강세 모음은 모음 앞, 어말, 유성 장애음·h·n·l·r 하나 앞에서 길고, 그 밖의 자음 하나 앞에서는 짧으며 그 자음이 김. 자음군 앞에서는 짧음 */
 function markRite(x) {
   var parts = syllables(x);
   if (!parts.length) return x;
-  if (parts.length > 1) parts[parts.length - 2] = "ˈ" + parts[parts.length - 2];
+  var at = Math.max(0, parts.length - 2), pre = parts.slice(0, at).join("").length;
+  RV.lastIndex = pre;
+  var m = RV.exec(x), end = m.index + m[0].length;
+  var rest = x.slice(end), n = rest.search(/[aeiouyœãẽĩõũỹ]/), co = n < 0 ? rest : rest.slice(0, n), len = -1;
+  if (!co || (co.length === 1 && /[bdgvzʒhnlr]/.test(co)) || /^[bdg][rl]$/.test(co)) len = end;
+  else if (co.length === 1 && (/[mʎɲṅfsʃχptk]/.test(co) || (co === "j" && n >= 0))) len = end + 1;
+  if (len < 0) return addStress(parts, at);
+  var marked = x.slice(0, len) + "ː" + x.slice(len), pos = 0;
+  parts = parts.map(function (p) { var st = pos, en = pos + p.length; pos = en; return len > st && len <= en ? p.slice(0, len - st) + "ː" + p.slice(len - st) : p; });
+  if (parts.join("") !== marked) return addStress(syllables(x), at);
+  return addStress(parts, at);
+}
+function addStress(parts, at) {
+  if (parts.length > 1) parts[at] = "ˈ" + parts[at];
   return parts.join(".").replace(".ˈ", "ˈ");
 }
 /* 독송형의 음절 검사. 문제가 없으면 빈 문자열 */
 function auditRite(s) {
   var issues = [];
-  s.replace(/t͡ʃ|t͡s/g, "C").replace(/d͡ʒ/g, "Z").split(/[ˈ.]/).filter(Boolean).forEach(function (syl) {
-    var a = (syl.match(/^[^aeiouy]+/) || [""])[0], c = (syl.match(/[^aeiouy]+$/) || [""])[0];
-    if (!/^[^aeiouy]*[aeiouy][^aeiouy]*$/.test(syl)) issues.push("음절핵 확인");
+  s.replace(/ː/g, "").split(/[ˈ.]/).filter(Boolean).forEach(function (syl) {
+    var v = syl.match(RV) || [], q = syl.split(new RegExp(RV.source));
+    if (v.length !== 1) { issues.push("음절핵 확인"); return; }
+    var a = q[0];
     if (a.length > 1 && !compiled.on.has(a)) issues.push("초성군 " + a);
-    if (c.length > 1 && !compiled.coda.has(c)) issues.push("종성군 " + c);
   });
-  if (/ŋ(?![.ˈ]?[kg])/.test(s)) issues.push("ŋ 위치");
+  var tail = s.replace(/[ˈ.ː]/g, "").split(new RegExp(RV.source)).pop();
+  if (tail.length > 1 && !compiled.coda.has(tail)) issues.push("종성군 " + tail);
   return issues.filter(function (x, i) { return issues.indexOf(x) === i; }).join(" · ");
 }
 
 /* ---------- 두 말로 변환 ---------- */
 var WORD_OK = /^@?[aeiouyptkcslvrnzžmŋ]+(?:[-'|~+=]@?[aeiouyptkcslvrnzžmŋ]+)*$/;
-var IPA_OK = /^[a-zæɛʌɔəŋʃʒːˈ.̯̃͡]+$/u;
+var IPA_OK = /^[a-zæœøɛʌɔəŋʃʒχɲʎːˈ.̯̃͡]+$/u;
 function showTrace(t) { t.forEach(function (x) { x.out = x.out.replace(/ŭ/g, "u̯"); }); return t; }
-/* 어근(또는 접두사) 하나: 공통 동화 → 그 말의 음운 → 표기와 발음 */
+/* 어근(또는 접두사) 하나: 공통 변화 → 그 말의 음운 → 표기와 발음 */
 function coreOf(x, rite, weak, tr) {
   var f = runSet(runSet(x, compiled.n2, tr.p), rite ? compiled.l1 : compiled.v1, tr.p);
   if (weak && !rite) f = runSet(f, compiled.weak, tr.p);
   var spell = runSet(f, rite ? compiled.l2 : compiled.v2, tr.s);
   var start = f;
   if (rite && !weak) { start = markRite(f); if (start !== f) tr.v.push({ rule: "음절과 강세", out: start }); }
-  if (rite && weak) start = markRite(f).replace(/ˈ/g, "");
+  if (rite && weak) start = markRite(f).replace(/[ˈː]/g, "");
   return { spell: spell, ipa: runSet(start, rite ? compiled.l3 : compiled.v3, tr.v) };
 }
 /* 모음이 없는 접두사(축약형 l- p- 등)는 그대로 */
@@ -1302,6 +1449,7 @@ function weakOf(p, rite, tr) { return /[aeiouy]/.test(p) ? coreOf(p, rite, true,
 function directOf(tok, rite, tr) {
   var ipa = tok.slice(1).normalize("NFD");
   if (!IPA_OK.test(ipa)) return null;
+  if (rite) return { spell: runSet(ipa.normalize("NFC").replace(/[ˈ.ː]/g, ""), compiled.l2, tr.s), ipa: ipa };
   var f = ipa.replace(/[ˈ.]/g, "").replace(/t͡s/g, "c").replace(/d͡ʒ/g, "ž").replace(/ʒ/g, "z").replace(/u̯/g, "ŭ").replace(/ʋ/g, "v").replace(/([bcdfghklmnprstvzžŋ])ː/g, "$1$1");
   return { spell: runSet(f, rite ? compiled.l2 : compiled.v2, tr.s), ipa: ipa };
 }
@@ -1326,7 +1474,7 @@ function partOf(tok, rite, clitic, tr) {
   }
   var r = clitic ? weakOf(root, rite, tr) : coreOf(root, rite, false, tr), ipa = ip + r.ipa;
   /* 모음 없는 접두사는 강세 있는 첫 음절의 첫소리가 됨 */
-  if (ip && rite && r.ipa.charAt(0) === "ˈ" && !/[aeiouy]/.test(ip)) ipa = "ˈ" + ip + r.ipa.slice(1);
+  if (ip && rite && r.ipa.charAt(0) === "ˈ" && !/[aeiouy]/.test(ip.normalize("NFD"))) ipa = "ˈ" + ip + r.ipa.slice(1);
   if (ip) tr.v.push({ rule: "접두사 결합", out: ipa });
   return { spell: capitalizeParts(capitalize(sp + r.spell, tok), tok), ipa: ipa };
 }
@@ -1879,7 +2027,7 @@ $("lexChips").addEventListener("click", function (e) {
 
 /* ---------- 어휘 목표치·음소 통계 ---------- */
 var STORE_STAT = "lel.targets";
-var GOALS = ["평균 음절", "단음절 %", "자음 끝 %", "복합 초성 %", "비모음 포함 %", "자음 중 r %", "모음 중 y ø œ %", "통속어 j 결합 %"];
+var GOALS = ["평균 음절", "단음절 %", "자음 끝 %", "복합 초성 %", "비모음 포함 %", "자음 중 r %", "모음 중 y ø œ %", "통속어 j 든 단어 %"];
 var GOAL0 = [[2.1, 2.5], [12, 22], [73, 82], [18, 25], [22, 32], [12, 17], [5, 9], [0, 30]];
 function goalCopy() { return GOAL0.map(function (g) { return g.slice(); }); }
 var goals = (function () {
@@ -1896,7 +2044,7 @@ function statCands() {
   return Array.prototype.map.call(document.querySelectorAll("#gList .gen-row"), function (r) { return r._c.input; });
 }
 function measure(list) {
-  var mono = 0, last = 0, cluster = 0, nasal = 0, r = 0, c = 0, y = 0, v = 0, j = 0, total = 0, n = list.length;
+  var mono = 0, last = 0, cluster = 0, nasal = 0, r = 0, c = 0, y = 0, v = 0, j = 0, n = list.length;
   var count = function (s, re) { return (s.match(re) || []).length; }, VO = "aeiouyɛœøʌɔæə";
   list.forEach(function (w) {
     var o = convOne(w), a = o.ipa.normalize("NFD"), b = o.ripa.replace(/t͡[ʃs]/g, "C").replace(/d͡ʒ/g, "Z").normalize("NFD");
@@ -1904,9 +2052,9 @@ function measure(list) {
     v += k; c += clean.length - k;
     mono += k === 1; last += new RegExp("[^" + VO + "]$").test(clean); cluster += new RegExp("^[^" + VO + "]{2}").test(clean);
     nasal += b.indexOf("̃") >= 0; r += count(clean, /r/g); y += count(clean, /[yøœ]/g);
-    j += count(a, new RegExp("j(?=[" + VO + "])", "g")); total += count(a.replace(/u̯/g, ""), new RegExp("[" + VO + "]", "g"));
+    j += /j/.test(a);
   });
-  return [v / n, 100 * mono / n, 100 * last / n, 100 * cluster / n, 100 * nasal / n, 100 * r / c, 100 * y / v, 100 * j / total];
+  return [v / n, 100 * mono / n, 100 * last / n, 100 * cluster / n, 100 * nasal / n, 100 * r / c, 100 * y / v, 100 * j / n];
 }
 function phonSegs(ipa) { return ipaSegs(ipa).filter(function (sg) { return sg && !/[ˈˌ,.'\-]/.test(sg); }); }
 function phonShares(list, key) {
