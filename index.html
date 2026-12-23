@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.3</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.4</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,12 +735,12 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.3. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.4. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
 "V=aeiouyøʌɛæɔəɑɐœʉɪ",
-"C=ptkbdgcfθχsʃvrlʎmnɲŋžzʋjwŭ",
+"C=ptkbdgcfθχsʃvrlʎmnɲŋžzβʋjwŭ",
 "; 장자음 정리의 대상",
 "K=ptkbdgcfθχʃvrlʎmnɲŋ",
 "N=mnŋ",
@@ -848,6 +848,10 @@ v1: [
 "aːŭ/ɔŭ/_",
 "aŭ/ɔŭ/_",
 "; 5. 둘째 시기: 약해진 소리가 더 풀리고, 긴 자음이 파찰음이 됨",
+"; 뒤 음절의 j가 자음을 거쳐 앞의 a를 끌어올림. 강세 없는 ja도 jæ",
+"a/æ/ɣʷ_Cj",
+"a/æ/ɣʷ_CCj",
+"ja/jæ/V…_",
 "ɣʷ/ɣ/_",
 "ƶ/r/_",
 "p²/pf/_",
@@ -860,6 +864,7 @@ v1: [
 "oŭ/oː/_",
 "ɔŭ/ɔː/_",
 "; 6. 셋째 시기: 파찰음이 마찰음이 되고, 남은 활음이 앞 자음에 녹음",
+"æ/ɛ/_/ʃ_",
 "ɣ/ʁ/_",
 "pf/f/_",
 "tθ/θ/_",
@@ -916,6 +921,9 @@ l1: [
 "; 갈라진 뒤의 전례어 변화 (공통 변화 뒤의 형태에서 출발). 1~3은 여러 변화가 겹쳐 진행된 차례",
 "; 원인: 용언의 모방(활음·파찰음·어두 v의 회피, 어두 h, 자음+r), 나머지는 통속어에서 번진 변화",
 "; 1. 활음과 모음이 가까워지고 첫소리가 바뀌기 시작",
+"; 뒤 음절의 j가 자음을 거쳐 앞의 wa를 끌어올림",
+"wa/wæ/_[ptkcsvlmnŋžzd]j",
+"wa/wæ/_[ptkcsvlmnŋžzd][ptkcsvlmnŋžzdŭ]j",
 "jaːj/ej/_",
 "jaːŭ/iŭ/_",
 "jɛːŭ/eŭ/_",
@@ -936,7 +944,7 @@ l1: [
 "ɛŭ/œŭ/_",
 "s/h/#_",
 "c/ç/#_",
-"w/ɣʷ/#_a",
+"w/ɣʷ/#_[aæ]",
 "v/β/#_",
 "ž²/z/_",
 "ž/ɟ/_",
@@ -977,6 +985,7 @@ l1: [
 "; 3. 약해진 소리가 자리를 잡음",
 "ʃa/ʃæ/_",
 "ɟa/ɟæ/_",
+"wæ/we/_",
 "jæ/e/_",
 "ɪ/i/_",
 "ƶ/r/_",
