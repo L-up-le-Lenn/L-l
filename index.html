@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.7</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.8</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.7. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.8. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -1053,11 +1053,12 @@ l1: [
 "çd/çt/#_",
 "çg/çk/#_",
 "; 8. 유음 이동",
-"[ptkfbgvd]{례모음}r/[ptkfbgvd]r{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
-"kw{례모음}r/krw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
-"gw{례모음}r/grw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
-"; 유음이 옮겨 가 자음 하나만 남은 끝에서 끝모음이 다시 탈락 (krwafe → krwaf)",
-"{례모음}//{례모음}[pbtdkgfvzʒçʃhχθmnṁṅlrʎɲ]_#",
+"[ptkfbgvd]{례모음}r/[ptkfbgvd]ʀ{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"kw{례모음}r/kʀw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"gw{례모음}r/gʀw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
+"; 유음이 옮겨 가 자음 하나만 남은 끝에서 끝모음이 다시 탈락 (krwafe → krwaf). ʀ는 옮겨 간 r",
+"{례모음}//ʀ(w){례모음}[pbtdkgfvzʒçʃhχθmnṁṅlrʎɲ]_#",
+"ʀ/r/_",
 "; 8-1. 하강 이중모음의 단순화, 원순모음 뒤 어말 v 탈락",
 "aj/e/_#",
 "ʌj/e/_#",
