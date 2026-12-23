@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.5</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.6</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.5. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.6. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -883,7 +883,15 @@ v1: [
 "; 7. 넷째 시기: ʁ가 비어 있던 r의 자리에 들어감",
 "ʁ/r/_",
 "ʃæ/ʃɛ/#_",
-"ŋ/n/_"
+"ŋ/n/_",
+"; 8. 다섯째 시기: 강세 앞의 끼어든 u가 무성음이 되며(ʊ로 적음) 앞 자음을 굳히고 탈락",
+"u/ʊ/#C_r",
+"[dvž]/[tfč]/#_ʊ",
+"ʊ//_",
+"; mr → mbr → br, sr → str. 굳어짐이 끝난 뒤",
+"/b/#m_r",
+"m//#_br",
+"/t/#s_r"
 ].join("\n"),
 
 v2: [
@@ -892,6 +900,7 @@ v2: [
 "ʎ/lh/_",
 "ɲ²/gn/_",
 "ɲ/gn/_",
+"č/tch/_",
 "ʃ/ch/_",
 "χ/c'h/_",
 "θ/th/_",
@@ -914,6 +923,7 @@ v3: [
 "; 통속어 음운형 → 발음 기호",
 "K²/Kː/_",
 "c/t͡s/_",
+"č/t͡ʃ/_",
 "ž/d͡ʒ/_",
 "z/ʒ/_",
 "ŭ/u̯/_"
@@ -1537,7 +1547,7 @@ function auditRite(s) {
 /* ---------- 두 말로 변환 ---------- */
 var WORD_OK = /^@?[aeiouyptkcslvrnzžmŋ]+(?:[-'|~+=]@?[aeiouyptkcslvrnzžmŋ]+)*$/;
 var IPA_OK = /^[a-zæœøɛʌɔəŋʃʒθχɲʎːˈ.̯̃͡]+$/u;
-function showTrace(t) { t.forEach(function (x) { x.out = x.out.replace(/ŭ/g, "u̯"); }); return t; }
+function showTrace(t) { t.forEach(function (x) { x.out = x.out.replace(/ŭ/g, "u̯").replace(/ʊ/g, "u̥"); }); return t; }
 /* 어근(또는 접두사) 하나: 공통 변화 → 그 말의 음운 → 표기와 발음 */
 function coreOf(x, rite, weak, tr) {
   var f = runSet(x, compiled.n2, tr.p);
@@ -1557,7 +1567,7 @@ function directOf(tok, rite, tr) {
   var ipa = tok.slice(1).normalize("NFD");
   if (!IPA_OK.test(ipa)) return null;
   if (rite) return { spell: runSet(ipa.normalize("NFC").replace(/[ˈ.ː]/g, ""), compiled.l2, tr.s), ipa: ipa };
-  var f = ipa.replace(/[ˈ.]/g, "").replace(/t͡s/g, "c").replace(/d͡ʒ/g, "ž").replace(/ʒ/g, "z").replace(/u̯/g, "ŭ").replace(/ʋ/g, "v").replace(/([bcdfghklmnprstvzžŋʎɲʃθχ])ː/g, "$1$1");
+  var f = ipa.replace(/[ˈ.]/g, "").replace(/t͡s/g, "c").replace(/t͡ʃ/g, "č").replace(/d͡ʒ/g, "ž").replace(/ʒ/g, "z").replace(/u̯/g, "ŭ").replace(/ʋ/g, "v").replace(/([bcdfghklmnprstvzžŋʎɲʃθχ])ː/g, "$1$1");
   return { spell: runSet(f, rite ? compiled.l2 : compiled.v2, tr.s), ipa: ipa };
 }
 /* 변화 전 합성(~ + |)까지 한 단어로 묶인 부분 */
