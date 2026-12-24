@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.16</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.17</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.16. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.17. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -1093,8 +1093,7 @@ l1: [
 
 l2: [
 "; 전례어 음운형 → 표기 (통합 정서법을 따른 잠정 표기)",
-"; 말끝의 w는 v로 적음 (잠정. 말끝에서 [f]로 나는 v와 표기가 겹침)",
-"w/v/_#",
+"; [w]는 늘 w, [j]는 늘 y로 적음. 말끝의 v는 [f]",
 "; n·m 앞의 비모음은 예측되므로 적지 않음",
 "{례비음}/{례구강}/_[mnṅɲ]",
 "/ñ/{례비음}_",
@@ -1105,17 +1104,14 @@ l2: [
 "u/ou/_",
 "y/u/_",
 "œ/eu/_",
-"j/y/#_",
-"j/y/[aeiou]_[aeiou]",
-"j/i/_",
+"j/y/_",
 "; 자음",
 "ʒ/j/_",
 "ʃ/ch/_",
 "χ/c'h/_",
 "ʎ/lh/_",
 "ɲ/gn/_",
-"ṅ/nn/_",
-"wa/oa/[pbtdmnlrzv]_"
+"ṅ/nn/_"
 ].join("\n"),
 
 l3: [
