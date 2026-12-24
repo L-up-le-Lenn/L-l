@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.15</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.16</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.15. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.16. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -939,6 +939,10 @@ l1: [
 "jaː/ʝa/#_",
 "jɛː/e/#_",
 "jaː/jæ/_",
+"; 뒤 음절에 j가 있으면 앞의 a가 æ를 거쳐 e가 됨 (wavjɛ → wævjɛ → gwev). j 자신의 음절은 그대로",
+"a/æ/_[pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ]j",
+"a/æ/_[pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ][pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ²]j",
+"a/æ/_[pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ][pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ²][pbtdkgfvzžcʒçʃhχθmnŋlrʎɲsβ]j",
 "jɛː/ɪ/_",
 "ju/jʏ/{례모음}…[ptkcsvlmnŋžzd]_",
 "ju/jʏ/jɛ…_",
@@ -953,7 +957,7 @@ l1: [
 "ž²/z/_",
 "ž/ɟ/_",
 "; 2. 활음의 녹음, 모음 사이 자음의 약화, 긴 자음의 파찰음화",
-"ča/ʃa/_",
+"č/ʃ/_",
 "jʏ/ɪ/_",
 "jy/y/_",
 "oŭ/o/_",
@@ -965,9 +969,9 @@ l1: [
 "ɣʷ/gw/_",
 "β/b/#_",
 "ɟ/d/_",
-"ʝa/ɟa/_",
+"ʝ/ɟ/_",
 "s/ƶ/{례모음}_{례모음}",
-"s/ƶ/{례모음}_[jw]/_ja",
+"s/ƶ/{례모음}_[jw]/_j[aæ]",
 "p²/pf/_",
 "t²/tθ/_",
 "k²/kχ/_",
@@ -990,6 +994,7 @@ l1: [
 "ʃa/ʃæ/_",
 "ɟa/ɟæ/_",
 "jæ/e/_",
+"æ/e/_/[ɟʃ]_",
 "ɪ/i/_",
 "ƶ/r/_",
 "ɾ/r/_",
@@ -1019,9 +1024,9 @@ l1: [
 "j//[pbtdkgfvzʒçʃhχθmnṁṅlrʎɲ]_[aɛ]",
 "lʎ/ʎ/_",
 "nɲ/ɲ/_",
-"w//[pbtdkgfvzʒçʃhχθmnṁṅlrʎɲ]_a/#_/#[ptkhdmnlgsçzθr]_",
-"; 순음 뒤의 wa는 a가 됨 (pwaz → paz)",
-"w//[pbmṁβvf]_[aã]",
+"; w는 혀끝소리와 순음 뒤에서 떨어지고 k·g·h 뒤에 남음 (dwav → dav, pwaz → paz, 그러나 kwav)",
+"w//[tdnṅlrszʒçʃθʎɲ]_[aãæe]",
+"w//[pbmṁβvf]_[aãæe]",
 "ja/ʝa/{례모음}_",
 "ʝa/ɟa/_",
 "ɟa/ɟæ/_",
