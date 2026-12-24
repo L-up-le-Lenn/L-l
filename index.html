@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.12</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.13</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -735,7 +735,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.12. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.13. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -754,7 +754,7 @@ cats: [
 "{례자음}=p b t d k g f v z ʒ ç ʃ h χ θ m n ṁ ṅ l r ʎ ɲ",
 "; 전례어의 음절 구조. 음절 나누기와 검사도 이 두 줄을 씀",
 "{허용초성}=pr pl br bl fr fl vr vl tr dr kr kl gr gl hr hl krw grw pw bw mw tw dw nw lw rw zw kw gw hw χw st sp sk bj dj gj lj mj nj pj rj tj kj vj zj",
-"{허용종성}=lχ rχ rn"
+"{허용종성}=lχ rχ rn rf"
 ].join("\n"),
 
 n1: [
@@ -1031,10 +1031,8 @@ l1: [
 "{례모음}//{례모음}r[χn]_#",
 "[aʌɛ]//{례모음}j_#",
 "[aʌɛ]//{례모음}…{례모음}_#",
-"; 7. 말끝의 rv·lv·nv는 끝모음이 떨어진 뒤 v가 w를 거쳐 o가 됨 (kirvi → kirv → kirw → kiro)",
+"; 7. rv·lv·nv 뒤의 끝모음 탈락. v는 남고, 유음 이동을 겪을 수 있음 (kirvi → kirv → kriv)",
 "{례모음}//{례모음}[lrn]v_#",
-"v/w/{례모음}[lrn]_#",
-"w/o/{례모음}[lrn]_#",
 "; 8. 유음 이동",
 "[ptkfbgvd]{례모음}r/[ptkfbgvd]ʀ{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
 "kw{례모음}r/kʀw{례모음}/#_[ptkfbgvdχθçzʒʃmnṁṅ]",
@@ -1075,9 +1073,6 @@ l1: [
 "j//[pbtdkgfvzʒçʃhχθmnlr]_",
 "w//v_",
 "; 10-1. 브르타뉴어에 없는 소리 이음의 정리",
-"; 말끝의 v: 비모음 ã와 구강 모음 뒤에서 w, 나머지 비모음 뒤에서 탈락",
-"v//[ẽ ĩ õ ũ ỹ œ̃]_#",
-"v/w/_#",
 "o/w/a_#",
 "o/w/a_{례모음}",
 "hw/χw/#_",
@@ -1096,7 +1091,7 @@ l1: [
 
 l2: [
 "; 전례어 음운형 → 표기 (통합 정서법을 따른 잠정 표기)",
-"; 말끝의 w는 v로 적음 (brav [braw], klañv [klɑ̃w])",
+"; 말끝의 w는 v로 적음 (잠정. 말끝에서 [f]로 나는 v와 표기가 겹침)",
 "w/v/_#",
 "; n·m 앞의 비모음은 예측되므로 적지 않음",
 "{례비음}/{례구강}/_[mnṅɲ]",
