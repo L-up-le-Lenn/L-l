@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.20</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.21</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -736,7 +736,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.20. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.21. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -952,6 +952,9 @@ v1: [
 "d/ž/_ž",
 "t[scʃč]/c[ccčč]/_",
 "cč/čč/_",
+"; 말끝의 구개음 ʎ이 l이 됨 (raʎ → ral)",
+"ʎ²/l/_#",
+"ʎ/l/_#",
 "; 비모음은 말끝에만 남음. 말끝의 v → w → w̃와 j̃가 앞 모음에 녹아 비모음이 됨 (av → ɔ̃ː, ɛv → ø̃ː, iv → ỹː)",
 "{비모음}/{구강}/_",
 "v//v_#",
@@ -984,6 +987,13 @@ v2: [
 "ɔ/ao/_",
 "ø/eu/_",
 "[ɛʌ]/[eo]/_",
+"; [ʎ]·[ɲ]은 /lj/·/nj/의 발음이므로 l·n + 카론으로 적음 (lě [ʎɛ], ně [ɲɛ]). i 앞에서는 l·n",
+"ʎʎ/llj/_[aeou]",
+"ɲɲ/nnj/_[aeou]",
+"ʎ/lj/_[aeou]",
+"ɲ/nj/_[aeou]",
+"[ʎɲ]/[ln]/_i",
+"[ʎɲ]/[ln]/_[ʎɲ]i",
 "; j + 모음은 카론: ǎ ja, ě jɛ",
 "j[aeiou]/[ǎ ě ǐ ǒ ǔ]/_",
 "˙[aeiou]/[ä ë ï ö ü]/_",
