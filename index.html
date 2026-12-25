@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.21</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.22</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -601,7 +601,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
           <span><code>~</code> 변화 전 합성어</span>
           <span><code>·</code> 변화 후 합성어 (<code>*</code>도 됨)</span>
           <span><code>/</code> 운율 경계</span>
-          <span><code>#</code> 음운 변화를 건너뛰고 발음 직접 입력 (<code>#ljɛːn</code>)</span>
+          <span><code>#</code> 음운 변화를 건너뛰고 발음 직접 입력 (<code>#ʎɛːnː</code>)</span>
           <span>줄 첫머리 <code>;</code> 주석</span>
         </div>
       </section>
@@ -611,7 +611,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
         <div class="result">
           <div class="row"><span class="label">표기</span><button type="button" data-copy="outMain">복사</button></div>
           <p class="out main" id="outMain"></p>
-          <p class="note-mark" id="lennNote" hidden><b aria-hidden="true">!</b><span><code>le-@ekate</code>는 일반 구로 변환합니다. 고유명사 <b class="lang">Lěnn</b> [ljɛːn]은 <code>Le~@ekate</code>로 입력합니다.</span></p>
+          <p class="note-mark" id="lennNote" hidden><b aria-hidden="true">!</b><span><code>le-@ekate</code>는 일반 구로 변환합니다. 고유명사 <b class="lang">Lěnn</b> [ʎɛːnː]은 <code>Le~@ekate</code>로 입력합니다.</span></p>
         </div>
         <div class="result">
           <div class="row"><span class="label">발음</span><button type="button" data-copy="outIpa">복사</button></div>
@@ -736,7 +736,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.21. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.22. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -832,8 +832,8 @@ n2: [
 v1: [
 "; 전례어가 갈라진 뒤 통속어에서 일어난 변화. 시기별로 겹쳐 진행",
 "; 글자: c [t͡s], č [t͡ʃ], ž [d͡ʒ], z [ʒ], ʣ [d͡z], ƶ [z], β [β̃], ʋ·w·ȷ는 녹기 전의 활음",
-"; 고유명사 Lěnn(le~@ekate)만의 변화: 자주 불려 가운데 ʌ가 일찍 빠지고 ŋ이 n에 붙음. ‿는 속격과 이름의 경계",
-"ljɛːjɛŋʌnjɛ/l‿jɛːnnjɛ/#_#",
+"; 고유명사 Lěnn(le~@ekate)만의 변화: 자주 불려 가운데 ʌ가 일찍 빠지고 ŋ이 n에 붙음",
+"ljɛːjɛŋʌnjɛ/ljɛːnnjɛ/#_#",
 "; 갈라진 직후: 남아 있던 l 옆의 s가 l과 같아짐 (sl·ls → ll)",
 "s/l/_l",
 "s/l/l_",
@@ -900,7 +900,6 @@ v1: [
 "n²j/ɲɲ/_",
 "lj/ʎ/_",
 "nj/ɲ/_",
-"‿//_",
 "; 7. 넷째 시기: ʁ가 비어 있던 r의 자리에 들어감",
 "ʁ/r/_",
 "ʃæ/ʃɛ/#_",
@@ -1026,8 +1025,6 @@ v2: [
 
 v3: [
 "; 통속어 음운형 → 발음 기호",
-"; 말끝의 긴 n은 짧게 남 (Lěnn)",
-"nn/n/_#",
 "K²/Kː/_",
 "c/t͡s/_",
 "č/t͡ʃ/_",
