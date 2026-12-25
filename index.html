@@ -407,7 +407,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 
 <div class="wrap" id="wrapRoot">
   <header class="hero">
-    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.22</span></p>
+    <p class="kicker">Lǎup le Lěnn · 섬 언어 변환기 <span class="site-ver">· 사이트 v0.9.23</span></p>
     <h1>Lěl le Lěnn<span class="ko">에라뉴어 형태를 통속어와 전례어의 표기와 발음으로 바꿉니다</span></h1>
     <svg class="ridge" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path style="fill:var(--ice)" d="M205 66 L236 52 L262 44 L286 22 L300 14 L318 28 L346 36 L372 54 L402 66 Z"/>
@@ -736,7 +736,7 @@ button.menu-btn { min-width: 36px; padding: 0; font-size: 1.05rem; line-height: 
 (function () {
 "use strict";
 
-/* 사이트 버전 0.9.22. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
+/* 사이트 버전 0.9.23. Lie-l-Eclea/Levele 1.38.1의 화면·단어장·생성·저장 코드를 바탕으로 함 */
 var DEFAULTS = {
 cats: [
 "; 규칙에 함께 쓰는 글자 묶음. ŭ는 r에서 생긴 비음절 [u̯]",
@@ -943,6 +943,8 @@ v1: [
 "; 10. 일곱째 시기: 맞닿은 자음의 동화 (울림은 뒤 자음을 따름)",
 "[ptkfθsχʃcč]/[bdgvðƶʁzʣž]/_[bdgvzžʣ] ↻",
 "[bdgvzžʣ]/[ptkfʃčc]/_[ptkfθsχʃcč] ↻",
+"; 약모음이 빠져 새로 맞닿은 lj·nj도 ʎ·ɲ이 됨 (nalja → naʎa)",
+"[ln]j/[ʎɲ]/_",
 "j//[ʎɲ]_",
 "l/ʎ/_ʎ",
 "n/ɲ/_ɲ",
@@ -1710,6 +1712,11 @@ function directOf(tok, rite, tr) {
   var f = ipa.replace(/[ˈ.]/g, "").replace(/t͡s/g, "c").replace(/t͡ʃ/g, "č").replace(/d͡ʒ/g, "ž").replace(/d͡z/g, "ʣ").replace(/ʒ/g, "z").replace(/u̯/g, "ŭ").replace(/ʋ/g, "v").replace(/([bcdfghklmnprstvzžčʣŋʎɲɬʃθχ])ː/g, "$1$1");
   return { spell: runSet(f, rite ? compiled.l2 : compiled.v2, tr.s), ipa: ipa };
 }
+/* 통속어: 접두사·합성의 이음매에서도 l·n + j는 ʎ·ɲ (l' + jɛːrɛ̃ː → ʎɛːrɛ̃ː) */
+function joinV(a, b, rite) {
+  if (rite || b.charAt(0) !== "j" || !/[ln]ː?$/.test(a)) return a + b;
+  return a.replace(/([ln])(ː?)$/, function (_, c, len) { return (c === "l" ? "ʎ" : "ɲ") + len; }) + b.slice(1);
+}
 /* 변화 전 합성(~ + |)까지 한 단어로 묶인 부분 */
 function partOf(tok, rite, clitic, tr) {
   if (tok.charAt(0) === "#") return directOf(tok, rite, tr);
@@ -1727,9 +1734,9 @@ function partOf(tok, rite, clitic, tr) {
       p = ELIDE[p]; sep = "'"; tr.c.push({ rule: "표지 축약", out: p + sep + bits.slice(i + 2).join("") });
     }
     var w = weakOf(p, rite, { p: [], s: [], v: [] });
-    sp += w.spell + sep; ip += w.ipa;
+    sp += w.spell + sep; ip = joinV(ip, w.ipa, rite);
   }
-  var r = clitic ? weakOf(root, rite, tr) : coreOf(root, rite, false, tr), ipa = ip + r.ipa;
+  var r = clitic ? weakOf(root, rite, tr) : coreOf(root, rite, false, tr), ipa = joinV(ip, r.ipa, rite);
   /* 모음 없는 접두사는 강세 있는 첫 음절의 첫소리가 됨 */
   if (ip && rite && r.ipa.charAt(0) === "ˈ" && !/[aeiouy]/.test(ip.normalize("NFD"))) ipa = "ˈ" + ip + r.ipa.slice(1);
   if (ip) tr.v.push({ rule: "접두사 결합", out: ipa });
@@ -1748,9 +1755,9 @@ function convertWord(raw, rite, clitic) {
       if (!/^[aeiouyptkcslvrnzžmŋ]+$/.test(pre)) return bad;
       var cut = Object.prototype.hasOwnProperty.call(ELIDE, pre) && elidesBefore(pre, z.ipa.replace(/^ˈ/, ""));
       var w = weakOf(cut ? ELIDE[pre] : pre, rite, { p: [], s: [], v: [] });
-      sp += w.spell + (cut ? "'" : "-"); ip += w.ipa;
+      sp += w.spell + (cut ? "'" : "-"); ip = joinV(ip, w.ipa, rite);
     }
-    sp += z.spell; ip += z.ipa;
+    sp += z.spell; ip = joinV(ip, z.ipa, rite);
   }
   if (parts.length > 1) { ip = ip.replace(/^([^aeiouyˈ.]+)ˈ/, "ˈ$1"); tr.v.push({ rule: "변화 후 합성", out: ip }); }
   ["c", "p", "s", "v"].forEach(function (k) { showTrace(tr[k]); });
